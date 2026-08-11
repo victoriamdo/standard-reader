@@ -338,7 +338,7 @@ msgstr "Publicações escritas pelas pessoas que você segue no Bluesky, exceto 
 
 #: src/components/reader/format-i18n.ts
 msgid "{years}y ago"
-msgstr ""
+msgstr "{years, plural, one {# ano atrás} other {# anos atrás}}"
 
 #: src/components/reader/reorder-lists-modal.tsx
 #~ msgid "List"
@@ -1870,7 +1870,7 @@ msgstr "Reordenar inscrições…"
 
 #: src/components/reader/format-i18n.ts
 msgid "{months}mo ago"
-msgstr "{0, plural, one {# mês atrás} other {# meses atrás}}"
+msgstr "{months, plural, one {# mês atrás} other {# meses atrás}}"
 
 #: src/components/user-settings-view.tsx
 msgid "To email your digest, Standard Reader needs your account email address. We'll ask your PDS to share it — you'll be sent to your login to approve the request, then brought right back here. Your email is used only to send the weekly digest, and you can turn it off any time."
@@ -2852,7 +2852,7 @@ msgstr "Este rotulador não publicou nenhuma definição de rótulos."
 
 #: src/components/reader/format-i18n.ts
 msgid "{days}d ago"
-msgstr "{days}d atrás"
+msgstr "{days, plural, one {# dia atrás} other {# dias atrás}}"
 
 #: src/components/user-settings-view.tsx
 msgid "Continue to approve"
@@ -3913,7 +3913,7 @@ msgstr "{weekday} · O seu feed"
 
 #: src/components/reader/format-i18n.ts
 msgid "yesterday"
-msgstr ""
+msgstr "ontem"
 
 #: src/components/onboarding/step-settings.tsx
 #: src/components/user-settings-view.tsx
@@ -4850,7 +4850,7 @@ msgstr "Artigos que salvou para mais tarde — no seu repositório, sincronizado
 
 #: src/components/reader/format-i18n.ts
 msgid "today"
-msgstr ""
+msgstr "hoje"
 
 #: src/components/reader/article-view.tsx
 #: src/components/reader/content/renderers/shared/image-figure.tsx
