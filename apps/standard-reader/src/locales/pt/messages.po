@@ -27,7 +27,7 @@ msgstr "Nenhuma pessoa nesta lista."
 
 #: src/components/docs/renderers-docs-page.tsx
 msgid "The exact override mechanism is idiomatic per framework — a components object of functions in React, Vue and Solid, <0>lit-html</0> templates in Lit, snippets in Svelte, or <1><ng-template></1> refs in Angular — but the split and the vocabulary are the same everywhere. See each package's README on npm for the framework-specific shape and worked examples."
-msgstr "O mecanismo exato de substituição é idiomático para cada framework — um objeto de funções de componentes no React, Vue e Solid; templates <0>lit-html</0> no Lit; snippets no Svelte; ou refs <1><ng-template></1> no Angular — mas a divisão e a terminologia são as mesmas em todos eles. Consulte o arquivo README de cada pacote no npm para ver a estrutura específica do framework e exemplos práticos."
+msgstr ""
 
 #: src/routes/_layout.latest.tsx
 msgid "Your Latest"
@@ -56,7 +56,7 @@ msgstr "{name} ainda não começou a ler nem a publicar aqui."
 
 #: src/components/docs/docs-mobile-nav.tsx
 msgid "Jump to section"
-msgstr "Ir para a seção"
+msgstr ""
 
 #: src/components/reader/subscriptions-table.tsx
 #: src/routes/_layout.feedback.index.tsx
@@ -84,7 +84,7 @@ msgstr "Pesquisar pessoas que você segue"
 #: src/components/docs/docs-publishing-nav.tsx
 #: src/components/docs/publishing-docs-page.tsx
 msgid "Rendering Content in Standard Reader"
-msgstr "Apresentação de conteúdos no Standard Reader"
+msgstr ""
 
 #: src/routes/_layout.latest.tsx
 msgid "Articles gaining attention across the network right now."
@@ -108,7 +108,7 @@ msgstr "O rascunho do feedback não foi encontrado — pode ter expirado (os ras
 
 #: src/components/docs/renderers-docs-page.tsx
 msgid "Every renderer takes one input for the document — the content payload of a <0>site.standard.document</0> — and an optional <1>components</1> map. The format is detected from the payload's <2>$type</2>. With no <3>components</3> prop, a document renders as unstyled semantic HTML."
-msgstr "Cada renderizador recebe uma entrada para o documento — o conteúdo de um <0>site.standard.document</0> — e um mapa opcional de <1>components</1>. O formato é detectado a partir do campo <2>$type</2> do conteúdo. Sem a propriedade <3>components</3>, o documento é renderizado como HTML semântico sem estilos."
+msgstr ""
 
 #: src/components/reader/about-view.tsx
 msgid "One tap from the reading view, on any device, instantly in sync. Your library is always where you left it."
@@ -120,7 +120,7 @@ msgstr "Listas e coleções curadas"
 
 #: src/components/docs/renderers-docs-page.tsx
 #~ msgid "Vue 3."
-#~ msgstr "Vue 3."
+#~ msgstr ""
 
 #: src/routes/_layout.l.$did.$rkey.tsx
 msgid "Publication list"
@@ -146,7 +146,7 @@ msgstr "Abrir artigos externamente"
 
 #: src/components/docs/introduction-docs-page.tsx
 msgid "That means you can build in whichever direction you need — read the indexed network through the API, render documents inside your own app, model your own records against the lexicons, or make your existing site discoverable and readable on Standard."
-msgstr "Isso significa que você pode desenvolver na direção que precisar: ler a rede indexada via API, renderizar documentos dentro do seu próprio aplicativo, modelar seus registros com base nos léxicos ou tornar seu site existente detectável e legível no Standard."
+msgstr ""
 
 #: src/components/reader/terms-view.tsx
 msgid "Content and intellectual property"
@@ -160,7 +160,7 @@ msgstr "Desconectar"
 #: src/components/docs/introduction-docs-page.tsx
 #: src/components/docs/lexicon-docs-intro.tsx
 msgid "Lexicons"
-msgstr "Léxicos"
+msgstr ""
 
 #: src/components/user-settings-view.tsx
 msgid "Can read only"
@@ -193,7 +193,7 @@ msgstr "Esta lista está vazia — adicione publicações ou pessoas."
 
 #: src/components/docs/api-docs-intro.tsx
 #~ msgid "A labeler is any DID that publishes AT Proto labels. Readers add one by DID on the <0>Labelers</0> page, and Standard Reader then shows that labeler's labels — and can warn on or hide labeled posts — as they read. Labelers are discovered the standard way; nothing about them is specific to us. To run your own:"
-#~ msgstr "Um rotulador é qualquer DID que publique rótulos no AT Proto. Os leitores adicionam um por DID na página <0>Rotuladores</0> e o Standard Reader passa a mostrar os rótulos desse serviço — podendo avisar sobre artigos rotulados ou ocultá-los — durante a leitura. Os rotuladores são descobertos da forma habitual; nada neles é específico do nosso caso. Para rodar o seu:"
+#~ msgstr ""
 
 #: src/components/user-settings-view.tsx
 msgid "The most-read articles across Standard this week."
@@ -222,7 +222,7 @@ msgstr "Gostou desta edição?"
 
 #: src/components/docs/api-docs-intro.tsx
 msgid "Standard Reader exposes an AT Proto AppView at <0>{xrpcBaseUrl}</0>. Public directory and feed queries read the Neon index; personal state lives in each reader's PDS as <1>app.standard-reader.*</1> repo records."
-msgstr "O Standard Reader expõe um AppView AT Proto em <0>{xrpcBaseUrl}</0>. As consultas públicas de diretório e de feed leem o índice Neon; o estado pessoal reside no PDS de cada leitor como registos de repositório <1>app.standard-reader.*</1>."
+msgstr ""
 
 #: src/components/feedback/feedback-dialog.tsx
 msgid "Please add a title."
@@ -262,7 +262,7 @@ msgstr "Abrir na publicação"
 
 #: src/components/docs/renderers-docs-page.tsx
 msgid "(this is what Standard Reader itself uses)"
-msgstr "(é o que o próprio Standard Reader utiliza)"
+msgstr ""
 
 #: src/components/reader/about-view.tsx
 msgid "And it never feels sealed off. We connect each article to the conversation happening across the Atmosphere — the open network beyond this app — gathering the Bluesky posts and replies about a piece, the notes left in its margins, and the other writing that cites it, quietly beneath what you’re reading."
@@ -270,7 +270,7 @@ msgstr "E nunca parece um mundo fechado. Ligamos cada artigo à conversa que dec
 
 #: src/components/docs/api-docs-request-panel.tsx
 msgid "running…"
-msgstr "em execução…"
+msgstr ""
 
 #: src/components/onboarding/welcome-wizard.tsx
 msgid "Your Home feed is built from subscriptions. Three is a good start."
@@ -309,7 +309,7 @@ msgstr "O seu uso do {SITE_NAME} também é regido pela nossa <0>política de pr
 
 #: src/components/docs/labelers-docs-page.tsx
 msgid "For a complete, minimal reference implementation (Jetstream → detect → sign → SQLite → serve), see the <0>claudeslop</0> labeler in <1>services/claudeslop</1>."
-msgstr "Para uma implementação de referência completa e minimalista (Jetstream → detetar → assinar → SQLite → servir), consulte o rotulador <0>claudeslop</0> em <1>services/claudeslop</1>."
+msgstr ""
 
 #: src/components/reader/text-selection-toolbar.tsx
 msgid "Dismiss"
@@ -350,7 +350,7 @@ msgstr "O espaçamento entre linhas — mais apertado para exibir mais conteúdo
 
 #: src/components/docs/api-docs-request-panel.tsx
 msgid "Sign in to run this example (curl uses Bearer $ACCESS_TOKEN)."
-msgstr "Inicie sessão para executar este exemplo (o curl usa Bearer $ACCESS_TOKEN)."
+msgstr ""
 
 #: src/magazine/Magazine.tsx
 msgid "Switch to light paper"
@@ -375,7 +375,7 @@ msgstr "Dê um nome a sua série e escolha um tema"
 #: src/components/docs/docs-labelers-nav.tsx
 #: src/components/docs/labelers-docs-page.tsx
 msgid "Reference implementation"
-msgstr "Implementação de referência"
+msgstr ""
 
 #: src/components/appearance-settings.tsx
 msgid "Extra large"
@@ -424,7 +424,7 @@ msgstr "Escolha uma nota."
 
 #: src/components/docs/docs-mobile-nav.tsx
 msgid "(current)"
-msgstr "(atual)"
+msgstr ""
 
 #: src/routes/_layout.feedback.index.tsx
 msgid "Attachments on “{title}”"
@@ -487,7 +487,7 @@ msgstr "{publicationCount, plural, one {publicação} other {publicações}}"
 
 #: src/components/docs/api-docs-intro.tsx
 msgid "Reader state endpoints also accept an optional <0>did</0> query param to read a reader's public indexed state without auth."
-msgstr "Os endpoints de estado do leitor também aceitam um parâmetro de consulta opcional <0>did</0> para ler o estado público indexado de um leitor sem autenticação."
+msgstr ""
 
 #. placeholder {0}: index + 1
 #: src/routes/_layout.feedback.index.tsx
@@ -537,7 +537,7 @@ msgstr "Último artigo"
 
 #: src/components/docs/introduction-docs-page.tsx
 msgid "publish AT Protocol labels Standard Reader shows — and can warn on or hide by — as readers read."
-msgstr "publicar rótulos do AT Protocol que o Standard Reader exibe — e com base nos quais pode emitir avisos ou ocultar conteúdo — à medida que os leitores leem."
+msgstr ""
 
 #: src/routes/_layout.latest.tsx
 msgid "Log in to follow publications"
@@ -626,11 +626,11 @@ msgstr "Inscreva-se para receber novos textos no seu feed."
 
 #: src/components/docs/publishing-docs-page.tsx
 msgid "A minimal loose document — no publication, Markpub markdown body:"
-msgstr "Um documento avulso minimalista — sem publicação, com corpo em markdown Markpub:"
+msgstr ""
 
 #: src/components/docs/labelers-docs-page.tsx
 msgid "<0>4. Let readers subscribe.</0> When a reader subscribes we write an <1>app.standard-reader.labeler.subscription</1> record to their repo, carrying their per-label warn/hide preferences."
-msgstr "<0>4. Deixe os leitores se inscrever.</0> Quando um leitor se inscreve, escrevemos um registo <1>app.standard-reader.labeler.subscription</1> no repositório dele, com as suas preferências de aviso/ocultação por rótulo."
+msgstr ""
 
 #: src/components/reader/add-publication-modal.tsx
 msgid "Search by name, topic, or paste a handle (@user.domain)"
@@ -691,7 +691,7 @@ msgstr "Carregando amostra de voz"
 #: src/components/docs/publishing-docs-page.tsx
 #: src/components/docs/renderers-docs-page.tsx
 msgid "Overview"
-msgstr "Resumo"
+msgstr ""
 
 #: src/routes/_layout.saved.tsx
 msgid "Nothing saved yet"
@@ -751,7 +751,7 @@ msgstr "Contraste"
 
 #: src/components/docs/api-docs-request-panel.tsx
 msgid "Copied"
-msgstr "Copiado"
+msgstr ""
 
 #: src/components/reader/about-view.tsx
 msgid "See collections"
@@ -826,7 +826,7 @@ msgstr "Salvo em {savedName} no {appLabel}."
 #: src/components/docs/docs-api-nav.tsx
 #: src/components/docs/docs-lexicons-nav.tsx
 msgid "Getting started"
-msgstr "Primeiros passos"
+msgstr ""
 
 #: src/components/onboarding/step-settings.tsx
 msgid "Open posts on their original site"
@@ -949,7 +949,7 @@ msgstr "Fechar índice"
 #: src/components/docs/docs-introduction-nav.tsx
 #: src/components/docs/introduction-docs-page.tsx
 msgid "Conventions"
-msgstr "Convenções"
+msgstr ""
 
 #: src/components/reader/list-edit-modal.tsx
 msgid "Member type to add"
@@ -957,7 +957,7 @@ msgstr "Tipo de membro a adicionar"
 
 #: src/components/docs/labelers-docs-page.tsx
 msgid "A labeler is any DID that publishes AT Proto labels. Readers add one by DID on the <0>Labelers</0> page, and Standard Reader then shows that labeler's labels — and can warn on or hide labeled posts — as they read. Labelers are discovered the standard way; nothing about them is specific to us."
-msgstr "Um rotulador é qualquer DID que publique rótulos do AT Proto. Os usuários os adicionam pelo DID na página <0>Rotuladores</0>; o cliente então exibe os rótulos desse rotulador — podendo emitir avisos ou ocultar artigos rotulados — durante a leitura. Os rotuladores são descobertos da maneira padrão; não há nada neles que seja específico da plataforma."
+msgstr ""
 
 #: src/routes/mcp/authorize.tsx
 #~ msgid "Something went wrong approving this connection. Try again."
@@ -965,11 +965,11 @@ msgstr "Um rotulador é qualquer DID que publique rótulos do AT Proto. Os usuá
 
 #: src/components/docs/renderers-docs-page.tsx
 msgid "Rendering Standard Site documents"
-msgstr "Renderização de documentos Standard Site"
+msgstr ""
 
 #: src/components/docs/introduction-docs-page.tsx
 msgid "how to make a site discoverable on Standard and have its content read inline, without adopting a platform."
-msgstr "como tornar um site detectável no Standard e permitir que seu conteúdo seja lido diretamente na plataforma, sem precisar adotar a plataforma em si."
+msgstr ""
 
 #: src/components/reader/terms-view.tsx
 msgid "For more about how {SITE_NAME} works, see the <0>About</0> page. For questions about these terms for this deployment, contact the operator of the site at the URL above."
@@ -1008,7 +1008,7 @@ msgstr "Nada em alta ainda"
 
 #: src/components/docs/publishing-docs-page.tsx
 msgid "It reads the publication's <0>basicTheme</0> colors automatically, so the card matches your brand with no extra params — fonts aren't picked up though; the card always uses Standard Reader's own type. Here's a live one:"
-msgstr "Lê automaticamente as cores <0>basicTheme</0> da publicação, pelo que o cartão condiz com a sua marca sem parâmetros adicionais — as fontes, no entanto, não são alteradas; o cartão usa sempre a tipografia do próprio Standard Reader. Eis um exemplo em direto:"
+msgstr ""
 
 #: src/components/reader/extension-privacy-view.tsx
 #: src/components/reader/privacy-view.tsx
@@ -1038,7 +1038,7 @@ msgstr "{documentCount, plural, one {documento} other {documentos}}"
 #: src/components/docs/docs-nav-areas.ts
 #: src/components/docs/introduction-docs-page.tsx
 msgid "Publishing"
-msgstr "Publicação"
+msgstr "Publicando"
 
 #: src/components/appearance-settings.tsx
 msgid "Roundness"
@@ -1046,7 +1046,7 @@ msgstr "Curvatura"
 
 #: src/components/docs/introduction-docs-page.tsx
 msgid "public XRPC queries and procedures for the Standard Reader read-model, with live examples."
-msgstr "consultas e procedimentos XRPC públicos para o modelo de leitura Standard Reader, com exemplos em tempo real."
+msgstr ""
 
 #: src/components/reader/content/renderers/shared/iframe-embed.tsx
 msgid "Embedded content"
@@ -1079,7 +1079,7 @@ msgstr "a sua coleção"
 
 #: src/components/docs/publishing-docs-page.tsx
 #~ msgid "Include the <0>site.standard.publication</0> hint only if the document belongs to a publication record. Add both regardless of which reader you care about — they're how any client on the network resolves your page to its record, not just our extension."
-#~ msgstr "Inclua a dica <0>site.standard.publication</0> apenas se o documento pertencer a um registo de publicação. Adicione ambas, independentemente do leitor que lhe interessa — é assim que qualquer cliente na rede resolve a sua página para o respetivo registo, não só a nossa extensão."
+#~ msgstr ""
 
 #: src/components/reader/about-view.tsx
 msgid "Your week"
@@ -1118,7 +1118,7 @@ msgstr "Em breve"
 
 #: src/components/docs/renderers-docs-page.tsx
 msgid "The same renderer that powers Standard Reader, published as headless, unstyled packages. Give one a <0>site.standard.document</0> and your own components, and drop richly-formatted cross-platform posts into your own app — in React, Vue, Solid, Svelte, web components, or Angular."
-msgstr "O mesmo motor de renderização que alimenta o Standard Reader, disponibilizado como pacotes headless (sem interface pré-definida) e sem estilos. Basta fornecer um <0>site.standard.document</0> e seus próprios componentes para integrar publicações multiplataforma com formatação rica ao seu aplicativo — seja em React, Vue, Solid, Svelte, componentes web ou Angular."
+msgstr ""
 
 #: src/components/reader/save-to-collection-dialog.tsx
 msgid "e.g. To Read"
@@ -1132,7 +1132,7 @@ msgstr "Desligado"
 
 #: src/components/docs/api-docs-request-panel.tsx
 msgid "Run example"
-msgstr "Executar exemplo"
+msgstr ""
 
 #: src/components/appearance-settings.tsx
 msgid "Your paper is dark, so the app reads as a dark theme. Text, borders and every other step are derived from these two colors."
@@ -1144,7 +1144,7 @@ msgstr "Quando ativo, os artigos de coleções abrem na edição da revista em v
 
 #: src/components/docs/docs-api-nav.tsx
 #~ msgid "API reference"
-#~ msgstr "Referência da API"
+#~ msgstr ""
 
 #: src/components/reader/collection-theme-editor.tsx
 #: src/components/ReadingTypographyMenu.tsx
@@ -1154,7 +1154,7 @@ msgstr "Fonte do texto"
 
 #: src/components/docs/renderers-docs-page.tsx
 #~ msgid "Svelte 5."
-#~ msgstr "Svelte 5."
+#~ msgstr ""
 
 #: src/components/reader/about-view.tsx
 msgid "Fast full-text search"
@@ -1183,7 +1183,7 @@ msgstr "Inscrito na lista"
 
 #: src/components/docs/lexicon-docs-intro.tsx
 msgid "Standard Reader owns the <0>app.standard-reader.*</0> namespace. These lexicons describe repo records — bookmarks, read state, lists, and related shared definitions. AppView XRPC queries and procedures are documented on <1>/docs/api</1>."
-msgstr "O Standard Reader detém o espaço de nomes <0>app.standard-reader.*</0>. Estes lexicons descrevem registos do repositório — salvos, estado de leitura, listas e configurações compartilhadas. As consultas e procedimentos XRPC do AppView estão documentados em <1>/docs/api</1>."
+msgstr ""
 
 #: src/routes/_layout.latest.tsx
 msgid "Every unread article in your subscriptions will be marked read. This can’t be undone."
@@ -1271,7 +1271,7 @@ msgstr "Carregando coleções…"
 #: src/components/docs/docs-renderers-nav.tsx
 #: src/components/docs/renderers-docs-page.tsx
 #~ msgid "The document input"
-#~ msgstr "A entrada do documento"
+#~ msgstr ""
 
 #: src/components/user-settings-view.tsx
 msgid "Browse labelers"
@@ -1310,7 +1310,7 @@ msgstr "Carregando página"
 
 #: src/components/docs/renderers-docs-page.tsx
 msgid "The core, and new frameworks"
-msgstr "O núcleo e novos frameworks"
+msgstr ""
 
 #: src/components/reader/extension-privacy-view.tsx
 msgid "You can disable the page overlay and Bluesky embed save button in the extension options page. You can sign out from the web app to invalidate the session cookie the extension uses. Uninstalling the extension removes locally stored settings from your browser profile."
@@ -1344,7 +1344,7 @@ msgstr "As suas opções"
 
 #: src/components/docs/renderers-docs-page.tsx
 #~ msgid "Pick the package for your framework; all sit on the same core."
-#~ msgstr "Escolha o pacote para o seu framework; todos se baseiam no mesmo núcleo."
+#~ msgstr ""
 
 #: src/routes/_layout.discover.tsx
 msgid "Known publications"
@@ -1352,7 +1352,7 @@ msgstr "Publicações conhecidas"
 
 #: src/components/docs/publishing-docs-page.tsx
 msgid "Clicking Subscribe opens Standard Reader itself, not your page — subscribing writes a <0>site.standard.graph.subscription</0> record to the reader's own PDS via their own OAuth session, so it has to happen on our domain. If you'd rather skip the iframe, link straight to <1>/subscribe/{did}/{rkey}</1> and style your own button."
-msgstr "Clicar em Inscreva-se abre o próprio Standard Reader, não a sua página — se inscrever escreve um registo <0>site.standard.graph.subscription</0> no PDS do próprio leitor através da sessão OAuth dele, por isso tem de acontecer no nosso domínio. Se preferir evitar o iframe, conecte diretamente a <1>/subscribe/{did}/{rkey}</1> e crie o seu próprio botão."
+msgstr ""
 
 #: src/routes/collection.$did.$rkey.tsx
 msgid "Go back"
@@ -1442,7 +1442,7 @@ msgstr ""
 
 #: src/components/docs/publishing-docs-page.tsx
 msgid "<0><1>Markpub</1> (recommended).</0> <2>at.markpub.markdown</2> — markdown with facets for rich text. It's not part of the site.standard spec either — no markdown format is — but it's the only one that's actually spec'd in a meaningful, reusable way, rather than one app's own ad hoc shape. Use this for a hand-rolled integration unless you already produce one of the platform formats below."
-msgstr "<0><1>Markpub</1> (recomendado).</0> <2>at.markpub.markdown</2> — markdown com facets para formatação de texto. Também não faz parte da especificação site.standard — nenhum formato markdown faz — mas é o único que está realmente especificado de forma significativa e reutilizável, em vez de ser o formato ad hoc de uma única aplicação. Utilize-o numa integração feita à mão, a menos que já produza um dos formatos de plataforma abaixo."
+msgstr ""
 
 #: src/routes/_layout.l.$did.$rkey.tsx
 msgid "Hide read articles"
@@ -1627,7 +1627,7 @@ msgstr "Os mais não lidos"
 
 #: src/components/docs/api-docs-request-panel.tsx
 msgid "{durationMs}ms · fetched {fetchedAt}"
-msgstr "{durationMs}ms · obtido {fetchedAt}"
+msgstr ""
 
 #: src/routes/_layout.feedback.index.tsx
 msgid "Loading feedback"
@@ -1672,11 +1672,11 @@ msgstr "Configurando a edição"
 
 #: src/components/docs/api-docs-request-panel.tsx
 msgid "Set API_DOCS_FIXTURE_LIST_URI to run this example."
-msgstr "Defina API_DOCS_FIXTURE_LIST_URI para executar este exemplo."
+msgstr ""
 
 #: src/components/docs/renderers-docs-page.tsx
 #~ msgid "React (this is what Standard Reader itself uses)."
-#~ msgstr "React (é o que o próprio Standard Reader utiliza)."
+#~ msgstr ""
 
 #: src/components/reader/about-view.tsx
 msgid "Add to Chrome"
@@ -1684,7 +1684,7 @@ msgstr "Adicionar ao Chrome"
 
 #: src/components/docs/publishing-docs-page.tsx
 msgid "<0>Leaflet, Pckt, Offprint.</0> <1>pub.leaflet.content</1>, <2>blog.pckt.content</2>, and <3>app.offprint.content</3> — the block-based formats those tools write natively."
-msgstr "<0>Leaflet, Pckt, Offprint.</0> <1>pub.leaflet.content</1>, <2>blog.pckt.content</2> e <3>app.offprint.content</3> — os formatos por blocos que essas ferramentas escrevem nativamente."
+msgstr ""
 
 #: src/components/appearance-settings.tsx
 msgid "XL"
@@ -1727,7 +1727,7 @@ msgstr "Parar amostra"
 
 #: src/components/docs/api-docs-intro.tsx
 msgid "Public XRPC queries and procedures for the Standard Reader indexed read-model."
-msgstr "Consultas e procedimentos XRPC públicos para o modelo de leitura indexado do Standard Reader."
+msgstr ""
 
 #: src/components/reader/collection-theme-editor.tsx
 msgid "Save theme"
@@ -1746,7 +1746,7 @@ msgstr "Leitores"
 
 #: src/components/docs/renderers-docs-page.tsx
 #~ msgid "Walk the blocks, map each block type to your framework's primitive, and run text through <0>segmentInline</0> to render marks, links, mentions and footnote references. The existing renderers are the reference implementations."
-#~ msgstr "Percorra os blocos, mapeie cada tipo de bloco para o elemento primitivo do seu framework e processe o texto usando <0>segmentInline</0> para renderizar marcações, links, menções e referências de notas de rodapé. Os renderizadores existentes servem como implementações de referência."
+#~ msgstr ""
 
 #: src/components/reader/document-share-menu.tsx
 msgid "View on PDSLS"
@@ -1799,7 +1799,7 @@ msgstr "Com tecnologia Standard Reader"
 
 #: src/components/docs/renderers-docs-page.tsx
 #~ msgid "You usually depend on a framework renderer, not the core directly. But <0>@standard-reader/renderer-core</0> is public: reach for it to inspect or transform a document without rendering it, or to build a renderer for a framework not listed above. A renderer is just a walk over its normalized tree."
-#~ msgstr "Normalmente, você depende de um renderizador de framework, e não diretamente do núcleo. No entanto, o <0>@standard-reader/renderer-core</0> é público: utilize-o para inspecionar ou transformar um documento sem renderizá-lo, ou para criar um renderizador para um framework não listado acima. Um renderizador consiste simplesmente em percorrer a árvore normalizada do documento."
+#~ msgstr ""
 
 #: src/components/reader/subscriptions-table.tsx
 msgid "Clear selection"
@@ -1814,7 +1814,7 @@ msgstr "Feed RSS"
 #: src/components/docs/api-docs-intro.tsx
 #: src/components/docs/docs-api-nav.tsx
 #~ msgid "Run a labeler"
-#~ msgstr "Executar um rotulador"
+#~ msgstr ""
 
 #: src/components/reader/read-on-platform.tsx
 msgid "Read on"
@@ -1861,7 +1861,7 @@ msgstr "Mudar para modo leitor"
 
 #: src/components/docs/labelers-docs-page.tsx
 msgid "<0>3. Declare your label values.</0> Describe each value (severity, default warn/hide, blur behavior) in an <1>app.standard-reader.labeler.service</1> descriptor, served from <2>app.standard-reader.labeler.getServices</2> (a <3>did:web</3> labeler has no repo to hold the record)."
-msgstr "<0>3. Declare os valores dos seus rótulos.</0> Descreva cada valor (gravidade, avisar/ocultar por padrão, desfocar) num descritor <1>app.standard-reader.labeler.service</1>, servido a partir de <2>app.standard-reader.labeler.getServices</2> (um rotulador <3>did:web</3> não tem repositório para salvar o registo)."
+msgstr ""
 
 #: src/components/reader/app-shell.tsx
 #: src/components/reader/subscriptions-sheet.tsx
@@ -1933,7 +1933,7 @@ msgstr "Não há artigos em alta na rede neste momento. Volte em breve."
 
 #: src/components/docs/publishing-docs-page.tsx
 msgid "Everything below is compatibility support for formats already out there in other apps' own repos — none of it is part of the site.standard spec, and none of it is something to model a new integration on."
-msgstr "Tudo o que se segue é suporte de compatibilidade para formatos que já existem nos repositórios de outras aplicações — nada disto faz parte da especificação site.standard, nem é algo em que basear uma nova integração."
+msgstr ""
 
 #: src/components/reader/subscribe-card.tsx
 msgid "Subscribing"
@@ -1957,7 +1957,7 @@ msgstr "Preparando a edição…"
 
 #: src/components/docs/docs-renderers-nav.tsx
 #~ msgid "Renderers guide"
-#~ msgstr "Guia de renderizadores"
+#~ msgstr ""
 
 #: src/components/reader/subscribe-card.tsx
 msgid "Couldn't subscribe"
@@ -2022,7 +2022,7 @@ msgstr "Nove textos, dispostos em páginas duplas — feitos para serem lidos de
 
 #: src/components/docs/renderers-docs-page.tsx
 #~ msgid "Lit / web components."
-#~ msgstr "Componentes Lit / web."
+#~ msgstr ""
 
 #: src/routes/_layout.latest.tsx
 msgid "From your subscriptions"
@@ -2050,11 +2050,11 @@ msgstr "Nenhuma inscrição corresponde."
 
 #: src/components/docs/publishing-docs-page.tsx
 #~ msgid "Discovery hints are part of the site.standard spec itself, and our browser extension uses it too! When you land on a URL it hasn't indexed yet, it looks in that page's <0>head</0> for a <1>link</1> tag whose <2>rel</2> matches the record's collection and whose <3>href</3> is the record's <4>at://</4> URI."
-#~ msgstr "As dicas de descoberta fazem parte da própria especificação site.standard, e a nossa extensão de navegador também as usa! Quando chega a um URL que ainda não indexou, procura no <0>head</0> dessa página uma etiqueta <1>link</1> cujo <2>rel</2> corresponda à coleção do registo e cujo <3>href</3> seja o URI <4>at://</4> do registo."
+#~ msgstr ""
 
 #: src/components/docs/api-docs-request-panel.tsx
 msgid "Re-run"
-msgstr "Executar de novo"
+msgstr ""
 
 #: src/components/reader/subscriptions-table.tsx
 msgid "Everything selected was already in that list."
@@ -2100,11 +2100,11 @@ msgstr "Filtrar por etiqueta"
 
 #: src/components/docs/renderers-docs-page.tsx
 msgid "The <0>components</0> map is a partial override — anything you omit uses the unstyled default. It comes in two categories:"
-msgstr "O mapa de <0>componentes</0> é uma substituição parcial — tudo o que você omitir utiliza o padrão sem estilos. Ele se divide em duas categorias:"
+msgstr ""
 
 #: src/components/docs/publishing-docs-page.tsx
 msgid "Publishing without a platform"
-msgstr "Publicar sem uma plataforma"
+msgstr ""
 
 #: src/routes/_layout.recommended.tsx
 msgid "No recommendations yet"
@@ -2133,7 +2133,7 @@ msgstr "Tokens OAuth para podermos ler e escrever registos no seu repositório e
 
 #: src/components/docs/api-docs-request-panel.tsx
 msgid "Copy"
-msgstr "Copiar"
+msgstr ""
 
 #: src/components/reader/content/renderers/shared/image-figure.tsx
 #: src/components/reader/content/renderers/shared/markdown-article.tsx
@@ -2166,7 +2166,7 @@ msgstr "Um tópico ou etiqueta"
 
 #: src/components/docs/api-docs-intro.tsx
 #~ msgid "Prefer a typed client? The whole API ships as codegen'd AT Protocol lexicon schemas in <0>@standard-reader/lexicons</0>. Pair it with <1>@atproto/lex-client</1> for fully-typed <2>client.call()</2> queries and procedures. Its <3>getDocument</3> also returns a document's renderable body, ready to hand to the <4>renderers</4>."
-#~ msgstr "Prefere um cliente tipificado? Toda a API é fornecida na forma de esquemas de léxico do AT Protocol gerados automaticamente no pacote <0>@standard-reader/lexicons</0>. Combine-o com <1>@atproto/lex-client</1> para realizar consultas e procedimentos via <2>client.call()</2> tipificado. O método <3>getDocument</3> também retorna o corpo renderizável do documento, pronto para ser passado aos <4>renderizadores</4>."
+#~ msgstr ""
 
 #: src/components/onboarding/welcome-wizard.tsx
 msgid "Couldn't save your follows"
@@ -2186,7 +2186,7 @@ msgstr "As novidades das suas inscrições"
 
 #: src/components/docs/renderers-docs-page.tsx
 #~ msgid "SolidJS."
-#~ msgstr "SolidJS"
+#~ msgstr ""
 
 #: src/components/reader/subscriptions-table.tsx
 msgid "Added"
@@ -2208,7 +2208,7 @@ msgstr "Ainda não há nada aqui"
 
 #: src/components/docs/api-docs-intro.tsx
 msgid "Prefer a typed client? The whole API ships as codegen'd AT Protocol lexicon schemas in <0>@standard-reader/lexicons</0>. Pair it with <1>@atproto/lex-client</1> for fully-typed <2>client.call()</2> queries and procedures."
-msgstr "Prefere um cliente tipificado? Toda a API é fornecida na forma de esquemas de léxico do AT Protocol gerados automaticamente no pacote <0>@standard-reader/lexicons</0>. Combine-o com <1>@atproto/lex-client</1> para realizar consultas e procedimentos via <2>client.call()</2> tipificado."
+msgstr ""
 
 #: src/routes/_layout.p.$did.$rkey.tsx
 #: src/routes/_layout.u.$did.tsx
@@ -2376,7 +2376,7 @@ msgstr "Compartilhar em outro lugar"
 
 #: src/components/docs/docs-publishing-nav.tsx
 #~ msgid "Publishing guide"
-#~ msgstr "Guia de publicação"
+#~ msgstr ""
 
 #: src/components/reader/article-below-fold.tsx
 msgid "Worth subscribing to"
@@ -2384,7 +2384,7 @@ msgstr "Vale a pena se inscrever"
 
 #: src/components/docs/renderers-docs-page.tsx
 #~ msgid "Angular."
-#~ msgstr "Angular."
+#~ msgstr ""
 
 #: src/components/reader/app-shell.tsx
 #: src/components/reader/subscriptions-sheet.tsx
@@ -2429,11 +2429,11 @@ msgstr "Novo"
 
 #: src/components/docs/renderers-docs-page.tsx
 msgid "All the format-specific work happens once, in a framework-agnostic core that normalizes every format into one block vocabulary. Each framework renderer is a thin walk over that shared tree, so the same mental model — one document input, one components map — transfers between frameworks."
-msgstr "Todo o trabalho específico de formato é realizado uma única vez, em um núcleo agnóstico a frameworks que normaliza cada formato em um vocabulário de blocos unificado. Cada mecanismo de renderização é uma pequena extensão dessa árvore compartilhada, portanto o mesmo modelo mental — uma entrada de documento, um mapa de componentes — é transferido entre os diferentes mecanismos."
+msgstr ""
 
 #: src/components/docs/introduction-docs-page.tsx
 msgid "A publication on Standard is a <0>site.standard.document</0> record in the author's AT Protocol repository — not a row in a database we own. Standard Reader indexes those records into a public read-model and renders them, but nothing about the format is proprietary: the schemas are open, the content is portable across publishing platforms, and the same renderer we ship is available to you."
-msgstr "Uma publicação no Standard é um registro do tipo <0>site.standard.document</0> no repositório AT Protocol do autor — e não uma linha em um banco de dados de nossa propriedade. O Standard Reader indexa esses registros em um modelo de leitura público e os renderiza, mas nada no formato é proprietário: os esquemas são abertos, o conteúdo é portátil entre plataformas de publicação e o mesmo renderizador que disponibilizamos também está ao seu alcance."
+msgstr ""
 
 #: src/routes/_layout.latest.tsx
 msgid "On the network"
@@ -2462,11 +2462,11 @@ msgstr "por ex. Relatos da Atmosfera"
 
 #: src/components/docs/introduction-docs-page.tsx
 msgid "the AT Protocol schemas that define Standard records and the shared definitions they build on."
-msgstr "os esquemas do Protocolo AT que definem registros Standard e as definições compartilhadas nas quais eles se baseiam."
+msgstr ""
 
 #: src/components/docs/renderers-docs-page.tsx
 msgid "You usually depend on a framework renderer, not the core directly. But <0/> is public: reach for it to inspect or transform a document without rendering it, or to build a renderer for a framework not listed above. A renderer is just a walk over its normalized tree — map each block type to your framework's primitive, and run text through the core's inline segmenter to render marks, links, mentions and footnote references. The existing renderers are the reference implementations; the API is documented in the <1/> README on npm."
-msgstr "Normalmente, você depende de um renderizador de framework, e não diretamente do núcleo. No entanto, <0/> é público: utilize-o para inspecionar ou transformar um documento sem renderizá-lo, ou para criar um renderizador para um framework não listado acima. Um renderizador consiste apenas em percorrer a árvore normalizada — mapeie cada tipo de bloco para o elemento primitivo do seu framework e processe o texto por meio do segmentador de elementos inline do núcleo para renderizar marcações, links, menções e referências de notas de rodapé. Os renderizadores existentes servem como implementações de referência; a API está documentada no <1/> README no npm."
+msgstr ""
 
 #: src/components/onboarding/welcome-wizard.tsx
 msgid "{selectedCount} selected — {remainingFollows} more to fill your feed"
@@ -2479,7 +2479,7 @@ msgstr "{formattedMetaCount} não lidos"
 #: src/components/docs/docs-renderers-nav.tsx
 #: src/components/docs/renderers-docs-page.tsx
 msgid "Packages"
-msgstr "Pacotes"
+msgstr ""
 
 #: src/routes/_layout.index.tsx
 msgid "Loading today"
@@ -2491,7 +2491,7 @@ msgstr "Já adicionado à {listName}"
 
 #: src/components/docs/introduction-docs-page.tsx
 msgid "headless, unstyled packages that turn a document into your own components, in React, Vue, Solid, Svelte, Lit, or Angular."
-msgstr "pacotes headless e sem estilos que transformam um documento em seus próprios componentes, em React, Vue, Solid, Svelte, Lit ou Angular."
+msgstr ""
 
 #: src/components/reader/reorder-lists-modal.tsx
 #: src/components/reader/reorder-subscriptions-modal.tsx
@@ -2820,7 +2820,7 @@ msgstr "Qual é o tema desta série?"
 
 #: src/components/docs/publishing-docs-page.tsx
 msgid "<0>HTML-in-record.</0> Formats whose payload is <1>{HTML_PAYLOAD_EXAMPLE}</1> — each from a different, unrelated app, e.g. <2>org.wordpress.html</2> (WordPress) or <3>co.idno.html</3> (Idno). Sanitized before render, never injected raw."
-msgstr "<0>HTML no registo.</0> Formatos cujo conteúdo é <1>{HTML_PAYLOAD_EXAMPLE}</1> — cada um de uma aplicação diferente e sem relação entre si, por ex. <2>org.wordpress.html</2> (WordPress) ou <3>co.idno.html</3> (Idno). Sanitizado antes de ser apresentado, nunca injetado em bruto."
+msgstr ""
 
 #: src/routes/_layout.search.tsx
 msgid "Loading publication matches"
@@ -2930,7 +2930,7 @@ msgstr "virar a página"
 #: src/components/docs/docs-introduction-nav.tsx
 #: src/components/docs/introduction-docs-page.tsx
 msgid "What's in these docs"
-msgstr "O que essa documentação contém"
+msgstr ""
 
 #: src/components/reader/about-view.tsx
 msgid "Sun · 8:00 AM"
@@ -2989,7 +2989,7 @@ msgstr "Última atividade"
 
 #: src/components/docs/introduction-docs-page.tsx
 msgid "These docs assume working familiarity with the AT Protocol — repositories, records, DIDs, NSIDs, and XRPC. Identifiers are written as their fully-qualified NSID (for example <0>site.standard.document</0>), and record references use <1>at://</1> URIs. Anything the network hosts — records, blobs, identities — is addressed the same way whether you reach it through the API, a renderer, or your own service."
-msgstr "Esta documentação pressupõe familiaridade prática com o AT Protocol — repositórios, registros, DIDs, NSIDs e XRPC. Os identificadores são escritos como seus NSIDs qualificados (por exemplo, <0>site.standard.document</0>), e as referências a registros utilizam URIs <1>at://</1>. Qualquer elemento hospedado pela rede — registros, blobs ou identidades — é endereçado da mesma maneira, independentemente de você acessá-lo via API, renderizador ou seu próprio serviço."
+msgstr ""
 
 #: src/components/reader/content/renderers/shared/footnotes-section.tsx
 msgid "Footnotes"
@@ -3026,7 +3026,7 @@ msgstr "Sem artigos correspondentes."
 
 #: src/components/docs/api-docs-request-panel.tsx
 msgid "Select a tag"
-msgstr "Selecione uma etiqueta"
+msgstr ""
 
 #: src/components/reader/about-view.tsx
 msgid "<0>{countLabel}</0> publications indexed — and counting"
@@ -3126,11 +3126,11 @@ msgstr "Ordem ascendente"
 #: src/components/docs/api-docs-intro.tsx
 #: src/components/docs/docs-api-nav.tsx
 msgid "Service discovery"
-msgstr "Descoberta de serviços"
+msgstr ""
 
 #: src/components/docs/lexicon-docs-intro.tsx
 msgid "These schemas are published, codegen'd from the lexicons, as <0>@standard-reader/lexicons</0> — a typed schema object for every <1>app.standard-reader.*</1> query, procedure, and record, validated at runtime when paired with <2>@atproto/lex-client</2>."
-msgstr "Esses esquemas são publicados — gerados a partir dos léxicos — como <0>@standard-reader/lexicons</0>: um objeto de esquema tipificado para cada consulta, procedimento e registro <1>app.standard-reader.*</1>, validado em tempo de execução quando utilizado em conjunto com <2>@atproto/lex-client</2>."
+msgstr ""
 
 #: src/components/user-settings-view.tsx
 msgid "The voice used when you listen to an article with read aloud."
@@ -3155,11 +3155,11 @@ msgstr "Mais artigos"
 
 #: src/components/docs/labelers-docs-page.tsx
 msgid "<0>1. Identity & signing key.</0> Give it a DID (a <1>did:web</1> is simplest) whose DID document advertises an <2>#atproto_labeler</2> service endpoint and an <3>#atproto_label</3> public signing key."
-msgstr "<0>1. Identidade e chave de assinatura.</0> Atribua-lhe um DID (um <1>did:web</1> é o mais simples) cujo documento DID anuncie um ponto final de serviço <2>#atproto_labeler</2> e uma chave pública de assinatura <3>#atproto_label</3>."
+msgstr ""
 
 #: src/components/docs/docs-mobile-nav.tsx
 msgid "Jump to"
-msgstr "Ir para"
+msgstr ""
 
 #: src/components/reader/content/renderers/leaflet-image-gallery.tsx
 #: src/components/reader/content/renderers/pckt-gallery.tsx
@@ -3168,7 +3168,7 @@ msgstr "Abrir imagem {position}"
 
 #: src/components/docs/api-docs-intro.tsx
 msgid "AppView API"
-msgstr "API do AppView"
+msgstr ""
 
 #: src/components/reader/article-view.tsx
 msgid "There’s a magazine edition of this collection."
@@ -3233,7 +3233,7 @@ msgstr "Terceiros"
 
 #: src/components/docs/api-docs-intro.tsx
 msgid "Base"
-msgstr "Base"
+msgstr ""
 
 #: src/components/reader/extension-privacy-view.tsx
 msgid "<0>Page URLs.</0> When you open the popup, use the page overlay, or choose a context-menu action, the extension sends the relevant URL to {SITE_NAME}'s <1>/api/extension/*</1> endpoints so we can match it against our index and offer save, follow, or open actions. Page content is not uploaded."
@@ -3283,7 +3283,7 @@ msgstr "Redefinir"
 
 #: src/components/docs/docs-lexicons-nav.tsx
 #~ msgid "Lexicon reference"
-#~ msgstr "Referência do lexicon"
+#~ msgstr ""
 
 #: src/components/docs/publishing-docs-page.tsx
 msgid "Use the <0>at:</0> meta tags — the convention the Atmosphere settled on in 2026. <1>at:canonical</1> names the records the page is made of, the ones it would have no reason to exist without. <2>at:alternate</2> names records the page merely shows — the publication a document belongs to, a companion Bluesky post. <3>at:author</3> names the identity that wrote it. Every name repeats, so a page with two alternates emits two tags."
@@ -3355,11 +3355,11 @@ msgstr "Podemos atualizar estes termos à medida que o produto sofrer alteraçõ
 
 #: src/components/docs/labelers-docs-page.tsx
 msgid "Publish AT Protocol labels that Standard Reader shows — and can warn on or hide by — as readers read."
-msgstr "publicar rótulos do AT Protocol que o Standard Reader exibe — e com base nos quais pode emitir avisos ou ocultar conteúdo — à medida que os leitores leem."
+msgstr ""
 
 #: src/components/docs/renderers-docs-page.tsx
 #~ msgid "The exact override mechanism is idiomatic per framework — a components object of functions in React, Vue and Solid, <0>lit-html</0> templates in Lit, snippets in Svelte, or <1><ng-template></1> refs in Angular — but the split and the vocabulary are the same everywhere. See each package's README for the framework-specific shape."
-#~ msgstr "O mecanismo exato de substituição é idiomático para cada framework — um objeto de funções de componentes no React, Vue e Solid; templates <0>lit-html</0> no Lit; snippets no Svelte; ou refs <1><ng-template></1> no Angular —, mas a divisão e a terminologia são as mesmas em todos eles. Consulte o arquivo README de cada pacote para verificar a estrutura específica do framework."
+#~ msgstr ""
 
 #: src/components/reader/about-view.tsx
 msgid "Save, like, subscribe — everywhere"
@@ -3412,7 +3412,7 @@ msgstr "Pessoa"
 
 #: src/components/docs/renderers-docs-page.tsx
 msgid "<0>Shared</0> components render the block and inline vocabulary that every format has in common — paragraphs, headings, images, code, lists, tables, and the inline marks (bold, links, mentions, footnotes). Override one and it applies across every format."
-msgstr "Componentes <0>compartilhados</0> renderizam o vocabulário de blocos e elementos embutidos comum a todos os formatos — parágrafos, títulos, imagens, código, listas, tabelas e as marcações embutidas (negrito, links, menções, notas de rodapé). Ao substituir um deles, a alteração é aplicada a todos os formatos."
+msgstr ""
 
 #: src/components/docs/docs-nav-areas.ts
 #: src/components/docs/introduction-docs-page.tsx
@@ -3438,7 +3438,7 @@ msgstr "Você pode se inscrever em publicações a partir de Descobrir."
 #: src/components/docs/docs-renderers-nav.tsx
 #: src/components/docs/renderers-docs-page.tsx
 msgid "Customizing components"
-msgstr "Customizando componentes"
+msgstr ""
 
 #: src/components/reader/app-shell.tsx
 #: src/components/reader/list-edit-modal.tsx
@@ -3465,7 +3465,7 @@ msgstr ""
 #: src/components/docs/api-docs-intro.tsx
 #: src/components/docs/docs-api-nav.tsx
 msgid "Authentication"
-msgstr "Autenticação"
+msgstr ""
 
 #: src/components/reader/terms-view.tsx
 msgid "Changes to these terms"
@@ -3516,7 +3516,7 @@ msgstr "Comece a sua primeira série"
 #: src/components/docs/docs-labelers-nav.tsx
 #: src/components/docs/labelers-docs-page.tsx
 msgid "Running a labeler"
-msgstr "Executando um rotulador"
+msgstr ""
 
 #: src/components/reader/collection-theme-editor.tsx
 msgid "(needs {min}:1)"
@@ -3569,7 +3569,7 @@ msgstr "Relatos de erros, sugestões de funcionalidades e perguntas sobre o Stan
 #: src/components/docs/docs-renderers-nav.tsx
 #: src/components/docs/renderers-docs-page.tsx
 msgid "Resolving platform data"
-msgstr "Resolvendo dados da plataforma"
+msgstr ""
 
 #: src/components/labeler-detail-view.tsx
 msgid "This labeler hasn’t labeled any documents in the read-model yet."
@@ -3622,7 +3622,7 @@ msgstr "Destaque sobre o fundo"
 
 #: src/components/docs/renderers-docs-page.tsx
 msgid "A publication body can arrive in many formats — Leaflet, Pckt, Offprint, and a long tail of third-party block and markdown formats. These packages parse all of them and render each block with <0>your</0> components. They ship no styles and no design system: the defaults are the barest semantic HTML, and every component is overridable."
-msgstr "Um conteúdo de uma publicação pode chegar em diversos formatos — Leaflet, Pckt, Offprint e uma ampla variedade de formatos de bloco e Markdown de terceiros. Esses pacotes processam todos eles e renderizam cada bloco utilizando os <0>seus</0> componentes. Eles não incluem estilos nem sistema de design: os padrões são o HTML semântico básico, e todos os componentes podem ser substituídos."
+msgstr ""
 
 #: src/routes/_layout.friends.tsx
 msgid "Either no one you follow on Bluesky publishes here yet, or you're already subscribed to everyone who does. As more of them start publishing, they'll show up here."
@@ -3678,7 +3678,7 @@ msgstr "Aparência, preferências de leitura e dados pessoais."
 
 #: src/components/docs/lexicon-docs-intro.tsx
 msgid "Authority for <0>app.standard-reader</0> resolves via DNS <1>_lexicon.*</1> TXT records to the publishing account."
-msgstr "A autoridade de <0>app.standard-reader</0> resolve-se através de registos TXT de DNS <1>_lexicon.*</1> para a conta que publica."
+msgstr ""
 
 #: src/components/reader/comments/comment-card.tsx
 msgid "on Margin"
@@ -3790,7 +3790,7 @@ msgstr "Fechar aba"
 #: src/components/docs/docs-renderers-nav.tsx
 #: src/components/docs/renderers-docs-page.tsx
 #~ msgid "Quick start"
-#~ msgstr "Início rápido"
+#~ msgstr ""
 
 #: src/components/ReaderVoiceMenu.tsx
 #: src/components/user-settings-view.tsx
@@ -3850,11 +3850,11 @@ msgstr "O Standard Reader conhece todas as publicações da rede. Encontre algum
 
 #: src/components/docs/renderers-docs-page.tsx
 msgid "Pick the package for your framework; all sit on the same core. Install instructions, the full props reference, and framework-specific usage examples live in each package's README on npm."
-msgstr "Escolha o pacote para o seu framework; todos compartilham o mesmo núcleo. As instruções de instalação, a referência completa das propriedades e os exemplos de uso específicos para cada framework estão disponíveis no arquivo README de cada pacote no npm."
+msgstr ""
 
 #: src/components/docs/api-docs-request-panel.tsx
 msgid "Running"
-msgstr "Em execução"
+msgstr ""
 
 #: src/components/reader/app-shell.tsx
 #: src/components/reader/terms-view.tsx
@@ -3926,7 +3926,7 @@ msgstr "por exemplo, A Edição de Leituras de Primavera"
 
 #: src/components/docs/api-docs-intro.tsx
 msgid "Service DID is <0>{appviewDid}</0>. The service advertises a <1>DID document</1> and an <2>OAuth protected resource</2> descriptor for clients that negotiate scopes."
-msgstr "O DID do serviço é <0>{appviewDid}</0>. O serviço divulga um <1>documento DID</1> e um descritor de <2>recurso protegido por OAuth</2> para clientes que negoceiam âmbitos."
+msgstr ""
 
 #: src/components/reader/about-view.tsx
 msgid "The Slow Web, Revisited"
@@ -4005,12 +4005,12 @@ msgstr "O seu feedback foi publicado em <0>userinput.app</0>. Obrigado por nos a
 
 #: src/components/docs/publishing-docs-page.tsx
 msgid "Whether tapping an article opens it inline in Standard Reader, or takes the reader straight to your site, depends on one thing: does the record's <0>content</0> field hold a body in a format Standard Reader knows how to render? If <1>content</1> is missing, or set to a format we don't recognize, the article is treated as an external post and always opens on your site — even if <2>textContent</2> carries a plain-text excerpt. To get inline reading, publish the article body in <3>content</3> using one of the recognized formats below."
-msgstr "Se tocar num artigo o abre dentro do Standard Reader, ou leva o leitor diretamente para o seu site, depende de uma coisa: o campo <0>content</0> do registo contém um corpo num formato que o Standard Reader saiba apresentar? Se <1>content</1> estiver em falta, ou definido com um formato que não reconhecemos, o artigo é tratado como uma publicação externa e abre sempre no seu site — mesmo que <2>textContent</2> inclua um excerto em texto simples. Para obter leitura embutida, publique o corpo do artigo em <3>content</3> usando um dos formatos reconhecidos abaixo."
+msgstr ""
 
 #: src/components/docs/docs-publishing-nav.tsx
 #: src/components/docs/publishing-docs-page.tsx
 msgid "Example record"
-msgstr "Registo de exemplo"
+msgstr ""
 
 #: src/components/onboarding/step-friends.tsx
 #~ msgid "{remaining, plural, one {# more person you follow writes here — find them under Discover once you're set up.} other {# more people you follow write here — find them under Discover once you're set up.}}"
@@ -4062,7 +4062,7 @@ msgstr "Amigos veem"
 
 #: src/components/docs/introduction-docs-page.tsx
 msgid "Build on Standard"
-msgstr "Desenvolva no Standard"
+msgstr ""
 
 #: src/routes/mcp/authorize.tsx
 #~ msgid "Can't connect this app"
@@ -4079,7 +4079,7 @@ msgstr "Manter histórico de leitura"
 
 #: src/components/docs/publishing-docs-page.tsx
 msgid "<0>Other markdown shapes (avoid).</0> <1>site.standard.content.markdown</1> and a scattering of third-party <2>#markdown</2> shapes — e.g. <3>site.standard.document#markdown</3> — carry a raw markdown string under a format-specific key. Don't add another one — publish Markpub instead."
-msgstr "<0>Outros formatos de markdown (a evitar).</0> <1>site.standard.content.markdown</1> e uma dispersão de formatos <2>#markdown</2> de terceiros — por exemplo <3>site.standard.document#markdown</3> — guardam uma cadeia de markdown em bruto sob uma chave específica do formato. Não acrescente mais um — publique antes em Markpub."
+msgstr ""
 
 #: src/routes/_layout.discover.tsx
 msgid "Find your friends"
@@ -4128,7 +4128,7 @@ msgstr "Leituras relacionadas"
 
 #: src/components/docs/api-docs-intro.tsx
 msgid "operational"
-msgstr "operacional"
+msgstr ""
 
 #: src/components/user-settings-view.tsx
 msgid "Top on the network"
@@ -4141,7 +4141,7 @@ msgstr "Remover"
 
 #: src/components/docs/renderers-docs-page.tsx
 msgid "<0>Platform</0> components render the blocks unique to one publishing platform — a Leaflet poll or signup, a Pckt gallery or note embed, an Offprint component. These are the interactive, often data-backed embeds; the headless defaults render nothing, so you supply your own to make them live."
-msgstr "Os componentes de <0>platforma</0> renderizam blocos exclusivos de uma plataforma de publicação — uma enquete ou formulário de inscrição do Leaflet, uma galeria ou nota incorporada do Pckt, um componente do Offprint. Trata-se de elementos incorporados interativos, frequentemente baseados em dados; as versões padrão headless não renderizam nada, portanto, você deve fornecer sua própria implementação para torná-los funcionais."
+msgstr ""
 
 #: src/components/reader/discover-topic-filters.tsx
 msgid "Filter by topic: {triggerLabel}"
@@ -4186,7 +4186,7 @@ msgstr "Documentação"
 
 #: src/components/docs/docs-renderers-nav.tsx
 msgid "The core / new frameworks"
-msgstr "O núcleo / novos frameworks"
+msgstr ""
 
 #: src/components/reader/about-view.tsx
 msgid "Subscribe to the publications on <0>standard.site</0> you care about. New writing simply arrives, in the order it was written — no feed to fight, nothing shouting for your attention. Just good long-form, and a genuinely nice way to keep finding more of it."
@@ -4246,7 +4246,7 @@ msgstr "M"
 
 #: src/components/docs/labelers-docs-page.tsx
 msgid "<0>2. Serve labels.</0> Sign and emit <1>com.atproto.label.defs#label</1> objects, and expose the standard <2>com.atproto.label.queryLabels</2> (HTTP) and <3>com.atproto.label.subscribeLabels</3> (WebSocket) endpoints."
-msgstr "<0>2. Servir rótulos.</0> Assine e emita objetos <1>com.atproto.label.defs#label</1> e exponha os endpoints padrão <2>com.atproto.label.queryLabels</2> (HTTP) e <3>com.atproto.label.subscribeLabels</3> (WebSocket)."
+msgstr ""
 
 #: src/routes/_layout.search.tsx
 msgid "Try \"climate\", \"typography\", or a handle like stdout.dev"
@@ -4254,7 +4254,7 @@ msgstr "Experimente \"clima\", \"tipografia\" ou nome de usuário como stdout.de
 
 #: src/components/docs/renderers-docs-page.tsx
 msgid "The platform components — and the inline mention and link components — hand you AT-URIs and DIDs to resolve to records and identities yourself. A hosted AT Protocol data service like <0>microcosm</0> works great for many of them: <1>Slingshot</1> for record and identity resolution, and <2>Constellation</2> for network-wide backlinks and interaction counts (poll tallies, reply counts, who-embedded-this)."
-msgstr "Os componentes da plataforma — bem como os componentes de menções e links embutidos — fornecem AT-URIs e DIDs para que você mesmo realize a resolução de registros e identidades. Um serviço de dados do AT Protocol hospedado, como o <0>microcosm</0>, funciona muito bem para muitos desses casos: o <1>Slingshot</1> para resolução de registros e identidades, e a <2>Constellation</2> para backlinks em toda a rede e contagens de interações (resultados de enquetes, contagem de respostas, quem incorporou o conteúdo)."
+msgstr ""
 
 #: src/components/reader/privacy-view.tsx
 msgid "We do not host publication content. Articles and publications remain in their authors' repositories; our database is a derived index for fast browsing and search."
@@ -4396,7 +4396,7 @@ msgstr "Apagar todo o histórico de leitura?"
 #: src/components/docs/docs-publishing-nav.tsx
 #: src/components/docs/publishing-docs-page.tsx
 msgid "Subscribe embed"
-msgstr "Incorporar inscrição"
+msgstr ""
 
 #: src/components/user-settings-view.tsx
 msgid "Weekly digest preview"
@@ -4416,7 +4416,7 @@ msgstr ""
 
 #: src/components/docs/renderers-docs-page.tsx
 #~ msgid "Every renderer takes one input for the document — the content payload of a <0>site.standard.document</0>. The format is detected from the payload's <1>$type</1>."
-#~ msgstr "Cada renderizador recebe uma entrada para o documento — o conteúdo de um <0>site.standard.document</0>. O formato é detectado a partir do <1>$type</1> do conteúdo."
+#~ msgstr ""
 
 #: src/routes/_layout.tag.$tag.tsx
 msgid "Tag"
@@ -4424,7 +4424,7 @@ msgstr "Etiqueta"
 
 #: src/components/docs/renderers-docs-page.tsx
 #~ msgid "The React package, for example. With no <0>components</0> prop, a document renders as unstyled semantic HTML."
-#~ msgstr "O pacote React, por exemplo. Sem a propriedade de <0>components</0>, um documento é renderizado como HTML semântico sem estilos."
+#~ msgstr ""
 
 #: src/routes/_layout.friends.tsx
 #~ msgid "Publications written by the people you follow on Bluesky. Follow someone here and every publication they write lands on your Home feed."
@@ -4548,7 +4548,7 @@ msgstr "Editorial"
 
 #: src/components/docs/api-docs-request-panel.tsx
 msgid "Click Run example to fetch a live response with your session."
-msgstr "Clique em Executar exemplo para obter uma resposta ao vivo com a sua sessão."
+msgstr ""
 
 #: src/components/reader/friend-publishers.tsx
 msgid "{publicationCount, plural, one {# publication} other {# publications}}"
@@ -4561,7 +4561,7 @@ msgstr "{0, plural, one {Está seguindo # publicação. Os artigos mais recentes
 
 #: src/components/docs/api-docs-request-panel.tsx
 msgid "Click Run example to fetch a live response."
-msgstr "Clique em Executar exemplo para obter uma resposta ao vivo."
+msgstr ""
 
 #: src/components/reader/extension-privacy-view.tsx
 #: src/components/reader/privacy-view.tsx
@@ -4624,7 +4624,7 @@ msgstr "Já é inscrito"
 
 #: src/components/docs/publishing-docs-page.tsx
 msgid "How to wire a personal site's own <0>site.standard.*</0> records so Standard Reader can find it and read articles inline, without going through Leaflet, Pckt, Offprint, or another publishing tool."
-msgstr "Como configurar os registos <0>site.standard.*</0> do seu próprio site pessoal para que o Standard Reader o encontre e leia os artigos na aplicação, sem passar pelo Leaflet, Pckt, Offprint ou outra ferramenta de publicação."
+msgstr ""
 
 #: src/components/reader/save-to-collection-dialog.tsx
 msgid "Save to {appLabel}"
@@ -4665,7 +4665,7 @@ msgstr "Idioma"
 #: src/components/docs/docs-publishing-nav.tsx
 #: src/components/docs/publishing-docs-page.tsx
 msgid "Supported content formats"
-msgstr "Formatos de conteúdo suportados"
+msgstr ""
 
 #: src/components/reader/about-view.tsx
 msgid "Plays nice with the open web"
@@ -4689,7 +4689,7 @@ msgstr "Usar o link original"
 
 #: src/components/docs/publishing-docs-page.tsx
 msgid "Every publication page also serves a themed, embeddable subscribe widget — an iframe you can drop on your own site so visitors can subscribe without leaving your page. The easiest way to get it: open your publication's page on Standard Reader, use <0>Share → Embed subscribe</0>, pick landscape or portrait, and copy the snippet — no account or ownership check required to generate it."
-msgstr "Todas as páginas de publicação fornecem também um elemento incorporável de inscrição — um iframe que pode colocar no seu site para que os visitantes se inscrevam sem sair da sua página. A forma mais fácil de obtê-lo: abra a página da sua publicação no Standard Reader, use <0>Compartilhar → Incorporar inscrição</0>, escolha horizontal ou vertical e copie o código — não é preciso conta nem verificação de propriedade para gerar."
+msgstr ""
 
 #: src/routes/_layout.tag.$tag.tsx
 msgid "{articleCount, plural, one {article} other {articles}}"
@@ -4766,7 +4766,7 @@ msgstr "Quando ativo, as ligações abrem no site original em vez do leitor da a
 
 #: src/components/docs/introduction-docs-page.tsx
 msgid "Standard is an open reading network built on the AT Protocol. Publications live as records in their author's repository, and anyone can read, index, or render them. These docs cover the surfaces you build against."
-msgstr "O Standard é uma rede de leitura aberta construída sobre o AT Protocol. As publicações existem como registros no repositório de seus autores, e qualquer pessoa pode lê-las, indexá-las ou renderizá-las. Esta documentação aborda as interfaces com as quais você trabalha ao desenvolver."
+msgstr ""
 
 #: src/routes/_layout.index.tsx
 msgid "A quiet place to begin"
@@ -4781,7 +4781,7 @@ msgstr "Recentes"
 #: src/components/docs/docs-lexicons-nav.tsx
 #: src/components/docs/lexicon-docs-intro.tsx
 msgid "Namespace"
-msgstr "Namespace"
+msgstr ""
 
 #: src/components/onboarding/welcome-wizard.tsx
 msgid "What do you like to read?"
@@ -4806,7 +4806,7 @@ msgstr "Editar série"
 
 #: src/components/docs/api-docs-intro.tsx
 msgid "Public reads need no token. Authenticated reads and writes accept standard AT Proto credentials: call your PDS with <0>atproto-proxy: {appviewDid}#{APPVIEW_SERVICE_ID}</0> (recommended), or call the AppView directly with <1>Authorization: DPoP</1> plus a DPoP proof. Token validity is checked via <2>com.atproto.server.getSession</2> on the issuer PDS."
-msgstr "As leituras públicas não precisam de token. As leituras e escritas autenticadas aceitam credenciais AT Proto padrão: chame o seu PDS com <0>atproto-proxy: {appviewDid}#{APPVIEW_SERVICE_ID}</0> (recomendado) ou chame o AppView diretamente com <1>Authorization: DPoP</1> mais uma prova DPoP. A validade do token é verificada através de <2>com.atproto.server.getSession</2> no PDS emissor."
+msgstr ""
 
 #: src/components/reader/collection-builder.tsx
 msgid "Searching"
@@ -4814,7 +4814,7 @@ msgstr "A pesquisar"
 
 #: src/components/docs/docs-mobile-nav.tsx
 msgid "Pages"
-msgstr "Páginas"
+msgstr ""
 
 #: src/components/reader/article-view-skeleton.tsx
 msgid "Loading article"
@@ -4894,7 +4894,7 @@ msgstr "Inscreva-se em {publicationName}"
 
 #: src/components/docs/publishing-docs-page.tsx
 msgid "<0>Structured blocks.</0> Rich block-editor documents, each in that editor's own schema — e.g. <1>org.blocknote.document#content</1> (BlockNote) or <2>pub.oxa.document.document</2> (Oxa). Only useful if you're already producing one of these; not worth adopting from scratch."
-msgstr "<0>Blocos estruturados.</0> Documentos de editores de blocos, cada um no esquema do próprio editor — por exemplo <1>org.blocknote.document#content</1> (BlockNote) ou <2>pub.oxa.document.document</2> (Oxa). Só é útil se já estiver a produzir um destes; não vale a pena adotar de raiz."
+msgstr ""
 
 #: src/components/docs/publishing-docs-page.tsx
 #~ msgid "Standard Reader emits these on its own article, publication, list and profile pages, and reads them from yours."
@@ -4949,7 +4949,7 @@ msgstr "Publicações"
 #: src/components/docs/docs-renderers-nav.tsx
 #: src/components/docs/docs-toc.tsx
 msgid "On this page"
-msgstr "Nesta página"
+msgstr ""
 
 #: src/components/reader/share-menu.tsx
 msgid "Embed code"
@@ -5090,7 +5090,7 @@ msgstr "Encontre publicações, pessoas, tópicos, e títulos."
 
 #: src/components/docs/publishing-docs-page.tsx
 msgid "Standard Reader indexes <0>site.standard.document</0> and <1>site.standard.publication</1> records out of AT Proto repos. Platforms like Leaflet, Pckt, and Offprint write these records for you as part of publishing, so their authors get the full reader treatment automatically. If you run your own site and hand-roll your own <2>site.standard</2> integration instead, you write those records yourself — this page covers what to add, including Markpub, the markdown format we recommend for a hand-rolled body."
-msgstr "O Standard Reader indexa registos <0>site.standard.document</0> e <1>site.standard.publication</1> de repositórios AT Proto. Plataformas como o Leaflet, o Pckt e o Offprint escrevem estes registos por si como parte da publicação, pelo que os seus autores recebem automaticamente o tratamento completo no leitor. Se gere o seu próprio site e cria à mão a sua integração <2>site.standard</2>, é você que escreve esses registos — esta página explica o que adicionar, incluindo o Markpub, o formato markdown que recomendamos para um corpo feito à mão."
+msgstr ""
 
 #: src/components/reader/add-to-list-modal.tsx
 #: src/components/reader/list-edit-modal.tsx
@@ -5266,7 +5266,7 @@ msgstr "Carregando a pré-visualização do resumo"
 
 #: src/components/docs/lexicon-docs-intro.tsx
 msgid "Published AT Proto record schemas for reader state in each user's PDS."
-msgstr "Esquemas de registo AT Proto publicados para o estado do leitor no PDS de cada usuário."
+msgstr ""
 
 #: src/routes/_layout.discover.tsx
 msgid "Loading publication directory"
@@ -5339,7 +5339,7 @@ msgstr "Nesta edição"
 #: src/components/docs/api-docs-intro.tsx
 #: src/components/docs/docs-api-nav.tsx
 msgid "MCP server"
-msgstr "Servidor MCP"
+msgstr ""
 
 #: src/components/reader/read-on-platform.tsx
 msgid "Read this on {name}"
