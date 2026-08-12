@@ -33,6 +33,16 @@ export type MarkKind =
 /** The inline tree produced by {@link segmentInline}. */
 export type InlineNode =
   | { type: "text"; value: string }
+  /**
+   * A hard line break inside a run of text — markdown's trailing-backslash,
+   * two-space and `<br>` breaks, ProseMirror/Mochott `hardBreak` nodes, and the
+   * newlines that join a multi-paragraph list item or callout.
+   *
+   * Parsers carry these as `\n` in the run's plaintext (so byte offsets stay
+   * aligned with the record's facets); {@link segmentInline} lifts them out into
+   * this node, because HTML collapses a bare newline into a space.
+   */
+  | { type: "lineBreak" }
   | { type: "mark"; mark: MarkKind; children: Array<InlineNode> }
   | { type: "link"; href: string; children: Array<InlineNode> }
   | {
@@ -126,6 +136,24 @@ export type BlockNode =
    * an `Html` component to render it.
    */
   | { type: "html"; html: string }
+  /**
+   * A self-contained HTML document the author supplied as an *embed*, not as
+   * markup to splice into the page — Leaflet's `pub.leaflet.blocks.html`.
+   *
+   * Unlike `html`, this one is rendered by the default components, because the
+   * format defines it as running inside a sandboxed iframe's `srcdoc`: the
+   * markup never touches the host document, so no host sanitizer is implied.
+   * Keep the sandbox when overriding `HtmlEmbed`, and in particular keep
+   * `allow-same-origin` out of it — with `srcdoc` that would hand the embed the
+   * embedder's origin.
+   */
+  | {
+      type: "htmlEmbed";
+      html: string;
+      /** Fixed pixel height requested by the block. */
+      height?: number;
+      aspectRatio?: { width?: number; height?: number };
+    }
   | {
       type: "image";
       src: string;

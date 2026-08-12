@@ -66,6 +66,13 @@ export const user = pgTable("user", {
    * users that existed before this preference shipped, to preserve their current
    * behaviour. */
   countOldPostsAsUnread: boolean("count_old_posts_as_unread"),
+  /** `true` hides Bridgy Fed's bulk web bridge (`*.web.brid.gy` — websites
+   * mirrored into AT Protocol without anyone there asking) from every
+   * network-wide surface: Latest "All", Discover, search, tag pages, related
+   * articles. `null`/`false` = shown (default). Never applied to the reader's
+   * own subscriptions, and never to `*.ap.brid.gy`. See
+   * `src/lib/exclude-web-bridge.ts`. */
+  excludeWebBridge: boolean("exclude_web_bridge"),
   /** `true` paints publication pages and their documents in the publication's
    * own `site.standard.theme.basic` colors; `null`/`false` = off (default), so
    * the app's editorial theme is used everywhere. Publications that carry no
@@ -144,6 +151,14 @@ export const user = pgTable("user", {
    * callback sends the welcome once and stamps this so it never repeats on
    * subsequent logins. See `src/server/digest/welcome.server.ts`. */
   weeklyDigestWelcomeSentAt: timestamp("weekly_digest_welcome_sent_at", {
+    withTimezone: true,
+  }),
+  /** When this reader's Bluesky labeler subscriptions were ported over, so the
+   * import runs exactly once. It must not repeat: importing is additive, so a
+   * re-run would resurrect any labeler the reader has since unsubscribed from
+   * here. Bluesky preferences are read-only to us (see `bsky-prefs.server.ts`),
+   * which is why divergence after the port is expected and fine. */
+  bskyLabelersImportedAt: timestamp("bsky_labelers_imported_at", {
     withTimezone: true,
   }),
   createdAt: timestamp("created_at", { withTimezone: true })

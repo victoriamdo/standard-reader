@@ -5,7 +5,8 @@ import {
 } from "@tanstack/react-query";
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
-import { and, desc, eq, inArray, sql } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { z } from "zod";
 
@@ -33,6 +34,14 @@ import { ensureTracked } from "#/server/ingest/tap-client";
 import { observe } from "#/server/observability/log";
 import { syncFollowedPublications } from "#/server/reader/followed-publications-sync.server";
 import { markDocumentsRead } from "#/server/reader/mark-documents-read";
+import {
+  mirrorBookmarkRemoved,
+  mirrorBookmarkSaved,
+  mirrorReadRemoved,
+  mirrorReadsMarked,
+  mirrorRecommendAdded,
+  mirrorRecommendRemoved,
+} from "#/server/reader/personal-state-mirror";
 import { selectUnreadDocumentUris } from "#/server/reader/queries";
 import { attachViewerRecommendedToArticles } from "#/server/reader/recommended-by";
 import { effectiveFollowSets } from "#/server/reader/saved-lists";
@@ -41,8 +50,12 @@ import {
   unfollowUserForSession,
 } from "#/server/reader/unfollow-subject.server";
 
-import type { ArticleCard } from "./api-shapes";
-import { articleQueueCardColumns, toArticleCard } from "./api-shapes";
+import type { ArticleCard, Schema } from "./api-shapes";
+import {
+  articleQueueCardColumns,
+  publicationSortNameSql,
+  toArticleCard,
+} from "./api-shapes";
 import { dbMiddleware } from "./db-middleware";
 
 /**
@@ -76,6 +89,34 @@ export const READER_QUEUE_PAGE_SIZE = 20;
 const readerListInput = z.object({
   limit: z.number().int().min(1).max(100).default(READER_QUEUE_PAGE_SIZE),
   offset: z.number().int().min(0).default(0),
+});
+
+/** Sort orders exposed on the `/saved` page. */
+export const SAVED_SORT_VALUES = [
+  "added",
+  "published",
+  "publication",
+  "title",
+] as const;
+export type SavedSort = (typeof SAVED_SORT_VALUES)[number];
+
+/** Which way a {@link SavedSort} runs. */
+export const SAVED_SORT_DIRECTIONS = ["desc", "asc"] as const;
+export type SavedSortDirection = (typeof SAVED_SORT_DIRECTIONS)[number];
+
+/**
+ * The direction a field runs in until the reader flips it: dates read
+ * newest-first, names read A–Z. Callers resolve the direction through this so
+ * an implicit and an explicit "newest first" are the same query.
+ */
+export function defaultSavedSortDirection(sort: SavedSort): SavedSortDirection {
+  return sort === "publication" || sort === "title" ? "asc" : "desc";
+}
+
+const savedListInput = readerListInput.extend({
+  sort: z.enum(SAVED_SORT_VALUES).default("added"),
+  /** Absent means "whatever this field's natural direction is". */
+  dir: z.enum(SAVED_SORT_DIRECTIONS).optional(),
 });
 
 /** One offset page of a personal reader queue (likes, saved, history). */
@@ -706,7 +747,7 @@ const recommendDocument = createServerFn({ method: "POST" })
   .middleware([dbMiddleware])
   .validator(documentInput)
   .handler(
-    observe("reader.recommendDocument", async ({ data }, span) => {
+    observe("reader.recommendDocument", async ({ context, data }, span) => {
       span.set("documentUri", data.documentUri);
       const session = await getAtprotoSessionForRequest(getRequest());
       if (!session) {
@@ -714,12 +755,19 @@ const recommendDocument = createServerFn({ method: "POST" })
       }
       span.set("did", session.did);
 
-      await putRecommendRecord(
+      const createdAt = new Date().toISOString();
+      const { cid } = await putRecommendRecord(
         session.client,
         session.did,
         data.documentUri,
-        new Date().toISOString(),
+        createdAt,
       );
+      await mirrorRecommendAdded(context.db, context.schema, {
+        cid,
+        createdAt,
+        documentUri: data.documentUri,
+        recommenderDid: session.did,
+      });
       await trackReaderRepo(session.did);
       return { ok: true as const };
     }),
@@ -729,7 +777,7 @@ const unrecommendDocument = createServerFn({ method: "POST" })
   .middleware([dbMiddleware])
   .validator(documentInput)
   .handler(
-    observe("reader.unrecommendDocument", async ({ data }, span) => {
+    observe("reader.unrecommendDocument", async ({ context, data }, span) => {
       span.set("documentUri", data.documentUri);
       const session = await getAtprotoSessionForRequest(getRequest());
       if (!session) {
@@ -742,6 +790,10 @@ const unrecommendDocument = createServerFn({ method: "POST" })
         session.did,
         data.documentUri,
       );
+      await mirrorRecommendRemoved(context.db, context.schema, {
+        documentUri: data.documentUri,
+        recommenderDid: session.did,
+      });
       return { ok: true as const };
     }),
   );
@@ -834,12 +886,20 @@ const markRead = createServerFn({ method: "POST" })
         return { ok: true as const };
       }
 
-      await putReadRecord(
+      const createdAt = new Date().toISOString();
+      const { cid } = await putReadRecord(
         session.client,
         session.did,
         data.documentUri,
-        new Date().toISOString(),
+        createdAt,
       );
+      // Reflect the read in our own read-model now — the tap replay of this
+      // same record is idempotent, and waiting on it can take hours.
+      await mirrorReadsMarked(context.db, context.schema, {
+        createdAt,
+        ownerDid: session.did,
+        reads: [{ cid, documentUri: data.documentUri }],
+      });
       await trackReaderRepo(session.did);
       return { ok: true as const };
     }),
@@ -863,6 +923,10 @@ const markUnread = createServerFn({ method: "POST" })
       }
 
       await deleteReadRecord(session.client, session.did, data.documentUri);
+      await mirrorReadRemoved(context.db, context.schema, {
+        documentUri: data.documentUri,
+        ownerDid: session.did,
+      });
       return { ok: true as const };
     }),
   );
@@ -967,18 +1031,66 @@ const getBookmarkStatus = createServerFn({ method: "GET" })
     }),
   );
 
+/**
+ * `ORDER BY` for a {@link SavedSort} run in `direction`. Every ranking carries
+ * a stable tiebreak (`bookmarks.uri`) so pagination never mixes or drops rows
+ * across pages.
+ *
+ * Bookmark lists are scoped to one reader (small, per-user data — not a
+ * network-wide feed), so unlike the feed-scale orderings in
+ * `src/server/reader/queries.ts`, these sorts rely on `bookmarks_owner_idx` to
+ * narrow the row set and then sort in memory rather than needing dedicated
+ * composite indexes.
+ * NULLS LAST is spelled out (not Drizzle's bare `desc()`, which emits NULLS
+ * FIRST) so left-joined rows for a deleted/missing document sort to the end
+ * instead of the top. It stays LAST in *both* directions: a bookmark whose
+ * document is gone has no title or published date to rank by, so flipping the
+ * order must not float it to the top.
+ */
+function savedOrderBy(
+  schema: Schema,
+  sort: SavedSort,
+  direction: SavedSortDirection,
+): Array<SQL> {
+  const b = schema.bookmarks;
+  const d = schema.documents;
+  const p = schema.publications;
+  const dir = direction === "asc" ? sql`asc` : sql`desc`;
+  const tiebreak = direction === "asc" ? asc(b.uri) : desc(b.uri);
+
+  if (sort === "published") {
+    return [sql`${d.publishedAt} ${dir} nulls last`, tiebreak];
+  }
+  if (sort === "publication") {
+    // Only the grouping flips — articles stay newest-first inside each
+    // publication either way, which is what the group is read for.
+    return [
+      sql`${publicationSortNameSql(p.name, p.url)} ${dir} nulls last`,
+      sql`${d.publishedAt} desc nulls last`,
+      tiebreak,
+    ];
+  }
+  if (sort === "title") {
+    return [sql`lower(${d.title}) ${dir} nulls last`, tiebreak];
+  }
+  return [sql`${b.createdAt} ${dir} nulls last`, tiebreak];
+}
+
 const getSaved = createServerFn({ method: "GET" })
   .middleware([dbMiddleware])
-  .validator(readerListInput)
+  .validator(savedListInput)
   .handler(
     observe("reader.getSaved", async ({ data, context }, span) => {
       const did = await getReaderDidForRequest(getRequest());
       if (!did) {
         return buildReaderListPage<SavedArticleItem>([], data.offset, 0);
       }
+      const direction = data.dir ?? defaultSavedSortDirection(data.sort);
       span.set("did", did);
       span.set("limit", data.limit);
       span.set("offset", data.offset);
+      span.set("sort", data.sort);
+      span.set("dir", direction);
 
       const b = context.schema.bookmarks;
       const d = context.schema.documents;
@@ -1006,9 +1118,12 @@ const getSaved = createServerFn({ method: "GET" })
           .leftJoin(pr, eq(pr.did, p.did))
           .leftJoin(pa, eq(pa.did, d.did))
           .where(where)
-          // NULLS LAST matches `bookmarks_owner_idx` (owner_did, created_at DESC
-          // NULLS LAST); see getReadingHistory for why bare `desc()` is slow.
-          .orderBy(sql`${b.createdAt} desc nulls last`)
+          // The "added" sort in its default direction matches
+          // `bookmarks_owner_idx` (owner_did, created_at DESC NULLS LAST); see
+          // getReadingHistory for why bare `desc()` is slow. Every other
+          // sort/direction pair filters via that same index, then sorts in
+          // memory — see savedOrderBy.
+          .orderBy(...savedOrderBy(context.schema, data.sort, direction))
           .limit(data.limit)
           .offset(data.offset),
       ]);
@@ -1039,7 +1154,7 @@ const bookmarkDocument = createServerFn({ method: "POST" })
   .middleware([dbMiddleware])
   .validator(documentInput)
   .handler(
-    observe("reader.bookmarkDocument", async ({ data }, span) => {
+    observe("reader.bookmarkDocument", async ({ context, data }, span) => {
       span.set("documentUri", data.documentUri);
       const session = await getAtprotoSessionForRequest(getRequest());
       if (!session) {
@@ -1047,12 +1162,19 @@ const bookmarkDocument = createServerFn({ method: "POST" })
       }
       span.set("did", session.did);
 
-      await putBookmarkRecord(
+      const createdAt = new Date().toISOString();
+      const { cid } = await putBookmarkRecord(
         session.client,
         session.did,
         data.documentUri,
-        new Date().toISOString(),
+        createdAt,
       );
+      await mirrorBookmarkSaved(context.db, context.schema, {
+        cid,
+        createdAt,
+        documentUri: data.documentUri,
+        ownerDid: session.did,
+      });
       await trackReaderRepo(session.did);
       return { ok: true as const };
     }),
@@ -1062,7 +1184,7 @@ const unbookmarkDocument = createServerFn({ method: "POST" })
   .middleware([dbMiddleware])
   .validator(documentInput)
   .handler(
-    observe("reader.unbookmarkDocument", async ({ data }, span) => {
+    observe("reader.unbookmarkDocument", async ({ context, data }, span) => {
       span.set("documentUri", data.documentUri);
       const session = await getAtprotoSessionForRequest(getRequest());
       if (!session) {
@@ -1071,6 +1193,10 @@ const unbookmarkDocument = createServerFn({ method: "POST" })
       span.set("did", session.did);
 
       await deleteBookmarkRecord(session.client, session.did, data.documentUri);
+      await mirrorBookmarkRemoved(context.db, context.schema, {
+        documentUri: data.documentUri,
+        ownerDid: session.did,
+      });
       return { ok: true as const };
     }),
   );
@@ -1170,8 +1296,10 @@ const markPublicationAllRead = createServerFn({ method: "POST" })
         span.set("count", documentUris.length);
         return markDocumentsRead({
           client: session.client,
+          db: context.db,
           did: session.did,
           documentUris,
+          schema: context.schema,
           trackReading,
         });
       },
@@ -1208,8 +1336,10 @@ const markFollowsAllUnreadRead = createServerFn({ method: "POST" })
       span.set("count", documentUris.length);
       return markDocumentsRead({
         client: session.client,
+        db: context.db,
         did: session.did,
         documentUris,
+        schema: context.schema,
         trackReading,
       });
     }),
@@ -1265,12 +1395,21 @@ function getLikesInfiniteQueryOptions({
 }
 
 function getSavedInfiniteQueryOptions({
+  sort = "added",
+  dir,
   limit = READER_QUEUE_PAGE_SIZE,
-}: { limit?: number } = {}) {
+}: {
+  sort?: SavedSort;
+  dir?: SavedSortDirection;
+  limit?: number;
+} = {}) {
+  // Resolved here, not in the key builder's caller, so `/saved?sort=added` and
+  // `/saved?sort=added&dir=desc` share one cache entry instead of refetching.
+  const direction = dir ?? defaultSavedSortDirection(sort);
   return infiniteQueryOptions({
-    queryKey: ["reader", "saved", limit] as const,
+    queryKey: ["reader", "saved", sort, direction, limit] as const,
     queryFn: async ({ pageParam }) =>
-      getSaved({ data: { limit, offset: pageParam } }),
+      getSaved({ data: { sort, dir: direction, limit, offset: pageParam } }),
     initialPageParam: 0,
     getNextPageParam: (lastPage) => lastPage.nextOffset ?? undefined,
   });

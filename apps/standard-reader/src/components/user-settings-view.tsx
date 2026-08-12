@@ -94,6 +94,7 @@ import { CUSTOMIZABLE_SIDEBAR_NAV } from "#/lib/sidebar-nav";
 import type { ThemeMode } from "#/lib/theme";
 import { isThemeMode } from "#/lib/theme";
 import { useCountOldPostsAsUnread } from "#/lib/use-count-old-posts-as-unread";
+import { useExcludeWebBridge } from "#/lib/use-exclude-web-bridge";
 import {
   useFeedPagination,
   useHideFeedMetrics,
@@ -103,6 +104,7 @@ import { useLocale } from "#/lib/use-locale";
 import { useOpenCollectionsInMagazine } from "#/lib/use-open-collections-in-magazine";
 import { useOpenLinks } from "#/lib/use-open-links";
 import { usePublicationThemePreference } from "#/lib/use-publication-theme-preference";
+import { usePushSettings } from "#/lib/use-push-settings";
 import { useReaderVoice } from "#/lib/use-reader-voice";
 import { useReadingTypography } from "#/lib/use-reading-typography";
 import { useTheme } from "#/lib/use-theme";
@@ -112,6 +114,8 @@ import {
   AppearanceAdvancedRows,
   AppearancePalettePanel,
 } from "./appearance-settings";
+import { PushDiagnosticsPanel } from "./push-diagnostics";
+import { IosInstallPrompt } from "./reader/ios-install-prompt";
 import { Masthead, ReaderContent } from "./reader/primitives";
 import { ReadingCustomFontPicker } from "./reading-custom-font-picker";
 import { ReadingSettingsPreview } from "./reading-settings-preview";
@@ -192,8 +196,8 @@ const styles = stylex.create({
     paddingBlock: verticalSpace.md,
     display: "flex",
     flexDirection: "column",
-    paddingInlineStart: horizontalSpace.lg,
     paddingInlineEnd: horizontalSpace.lg,
+    paddingInlineStart: horizontalSpace.lg,
   },
   labelerLink: {
     borderRadius: radius.md,
@@ -207,8 +211,8 @@ const styles = stylex.create({
     fontSize: fontSize.sm,
     fontWeight: fontWeight.medium,
     justifyContent: "space-between",
-    paddingInlineStart: horizontalSpace.md,
     paddingInlineEnd: horizontalSpace.md,
+    paddingInlineStart: horizontalSpace.md,
   },
   labelerMain: {
     alignItems: "center",
@@ -226,6 +230,7 @@ const styles = stylex.create({
     flexShrink: 0,
   },
   connectionRow: {
+    paddingBlock: verticalSpace.md,
     alignItems: {
       [MOBILE]: "stretch",
       default: "center",
@@ -237,25 +242,24 @@ const styles = stylex.create({
       default: "row",
     },
     justifyContent: "space-between",
-    paddingBlock: verticalSpace.md,
     paddingInlineEnd: horizontalSpace.lg,
     paddingInlineStart: horizontalSpace.lg,
     rowGap: gap.lg,
   },
   connectionMeta: {
+    marginBlock: verticalSpace.none,
     color: uiColor.text1,
     fontFamily: fontFamily.sans,
     fontSize: fontSize.sm,
     lineHeight: lineHeight.sm,
-    marginBlock: verticalSpace.none,
   },
   labelerEmpty: {
     marginBlock: verticalSpace.none,
     paddingBlock: verticalSpace["xl"],
     color: uiColor.text1,
     fontSize: fontSize.sm,
-    paddingInlineStart: horizontalSpace["3xl"],
     paddingInlineEnd: horizontalSpace["3xl"],
+    paddingInlineStart: horizontalSpace["3xl"],
   },
   segmentedControl: {
     width: {
@@ -272,16 +276,16 @@ const styles = stylex.create({
     borderRadius: 0,
     color: uiColor.text2,
     fontSize: fontSize.sm,
-    paddingBottom: verticalSpace["3xl"],
-    paddingInlineStart: horizontalSpace["3xl"],
     paddingInlineEnd: horizontalSpace["3xl"],
+    paddingInlineStart: horizontalSpace["3xl"],
+    paddingBottom: verticalSpace["3xl"],
     paddingTop: verticalSpace["3xl"],
   },
   /** The rows inside carry their own padding. */
   advancedPanel: {
-    paddingBottom: verticalSpace.none,
-    paddingInlineStart: horizontalSpace.none,
     paddingInlineEnd: horizontalSpace.none,
+    paddingInlineStart: horizontalSpace.none,
+    paddingBottom: verticalSpace.none,
     paddingTop: verticalSpace.none,
   },
   voiceSelect: {
@@ -306,10 +310,10 @@ const styles = stylex.create({
       default: "row",
     },
     justifyContent: "space-between",
+    paddingInlineEnd: horizontalSpace["3xl"],
+    paddingInlineStart: horizontalSpace["3xl"],
     rowGap: gap["lg"],
     paddingBottom: verticalSpace["3xl"],
-    paddingInlineStart: horizontalSpace["3xl"],
-    paddingInlineEnd: horizontalSpace["3xl"],
     paddingTop: verticalSpace["3xl"],
   },
   deletionIntro: {
@@ -322,14 +326,14 @@ const styles = stylex.create({
     maxWidth: "52ch",
   },
   digestPreviewBody: {
+    paddingInlineEnd: horizontalSpace.none,
+    paddingInlineStart: horizontalSpace.none,
     marginBottom: verticalSpace.none,
     marginTop: verticalSpace.none,
-    paddingInlineStart: horizontalSpace.none,
-    paddingInlineEnd: horizontalSpace.none,
   },
   digestPreviewContainer: {
-    minHeight: "70vh",
     position: "relative",
+    minHeight: "70vh",
     width: "100%",
   },
   digestPreviewFrame: {
@@ -342,9 +346,9 @@ const styles = stylex.create({
     opacity: 0,
   },
   digestPreviewSpinner: {
+    inset: 0,
     alignItems: "center",
     display: "flex",
-    inset: 0,
     justifyContent: "center",
     position: "absolute",
   },
@@ -461,6 +465,8 @@ export function UserSettingsView() {
     useTrackReadingHistory();
   const { enabled: countOldAsUnread, setEnabled: setCountOldAsUnread } =
     useCountOldPostsAsUnread();
+  const { enabled: excludeWebBridge, setEnabled: setExcludeWebBridge } =
+    useExcludeWebBridge();
   const { enabled: usePublicationTheme, setEnabled: setUsePublicationTheme } =
     usePublicationThemePreference();
   const { hidden: hideFeedMetrics, setHidden: setHideFeedMetrics } =
@@ -565,6 +571,21 @@ export function UserSettingsView() {
   const [digestDialogOpen, setDigestDialogOpen] = useState(false);
   const [digestPreviewOpen, setDigestPreviewOpen] = useState(false);
   const [digestPreviewLoading, setDigestPreviewLoading] = useState(true);
+
+  const push = usePushSettings();
+  const [iosPromptOpen, setIosPromptOpen] = useState(false);
+
+  // One row, five possible states. Ordered most-actionable first so the reader
+  // is told what to do about it rather than just what's wrong.
+  const pushDescription = push.blocked
+    ? t`Notifications are blocked for this site. You can turn them back on in your browser settings.`
+    : push.capability === "needs-ios-install"
+      ? t`On iPhone and iPad, notifications need Standard Reader installed on your Home Screen.`
+      : push.capability === "unsupported"
+        ? t`This browser doesn’t support web notifications.`
+        : push.deviceRegistered
+          ? t`On for this browser. You’ll hear about new posts from the ${push.topicCount} publications and authors you’ve turned the bell on for.`
+          : t`Get notified the moment a publication or author publishes something new. Turn it on here, then choose who from their page.`;
 
   const onToggleDigest = (next: boolean) => {
     // Turning on requests the `transition:email` scope (a full PDS re-auth), so
@@ -768,6 +789,17 @@ export function UserSettingsView() {
           </SettingRow>
           <Separator />
           <SettingRow
+            label={t`Hide mirrored websites`}
+            description={t`Bridgy Fed mirrors tens of thousands of websites into the network without anyone there asking. When on, they are hidden from Latest, Discover, search, and tag pages. Publications you already subscribe to are never hidden, and blogs whose authors chose to bridge (ap.brid.gy) always stay.`}
+          >
+            <Switch
+              isSelected={excludeWebBridge}
+              onChange={setExcludeWebBridge}
+              aria-label={t`Hide mirrored websites`}
+            />
+          </SettingRow>
+          <Separator />
+          <SettingRow
             label={t`Loading more`}
             description={t`Infinite scroll keeps pulling the next page as you reach the end of a list. Load more waits for you to ask.`}
           >
@@ -963,6 +995,75 @@ export function UserSettingsView() {
             </AlertDialogFooter>
           </AlertDialog>
         </div>
+      </section>
+
+      <section {...stylex.props(styles.section)}>
+        <h2 {...stylex.props(styles.sectionHeading)}>
+          <Trans>Notifications</Trans>
+        </h2>
+        <div {...stylex.props(styles.settingGroup)}>
+          <SettingRow
+            label={t`Notifications on this device`}
+            description={pushDescription}
+          >
+            {push.capability === "needs-ios-install" ? (
+              <Button
+                variant="secondary"
+                onPress={() => setIosPromptOpen(true)}
+              >
+                <Trans>How to enable</Trans>
+              </Button>
+            ) : (
+              <Switch
+                isSelected={push.deviceRegistered}
+                onChange={(next) => {
+                  void (next
+                    ? push.enableOnThisDevice()
+                    : push.disableOnThisDevice());
+                }}
+                isDisabled={
+                  push.isPending ||
+                  push.blocked ||
+                  push.capability === null ||
+                  push.capability === "unsupported"
+                }
+                aria-label={t`Notifications on this device`}
+              />
+            )}
+          </SettingRow>
+          {push.topicCount > 0 || push.deviceCount > 0 ? (
+            <>
+              <Separator />
+              <SettingRow
+                label={t`Turn off everywhere`}
+                description={t`Stop notifications on every device and clear all ${push.topicCount} of the publications and authors you’ve turned the bell on for.`}
+              >
+                <Button
+                  variant="secondary"
+                  isDisabled={push.isPending}
+                  onPress={() => {
+                    void push.disableEverywhere();
+                  }}
+                >
+                  <Trans>Turn off</Trans>
+                </Button>
+              </SettingRow>
+            </>
+          ) : null}
+          <Separator />
+          <Disclosure>
+            <DisclosureTitle style={styles.advancedTitle}>
+              <Trans>Troubleshooting</Trans>
+            </DisclosureTitle>
+            <DisclosurePanel>
+              <PushDiagnosticsPanel diagnostics={push.diagnostics} />
+            </DisclosurePanel>
+          </Disclosure>
+        </div>
+        <IosInstallPrompt
+          isOpen={iosPromptOpen}
+          onOpenChange={setIosPromptOpen}
+        />
       </section>
 
       <section {...stylex.props(styles.section)}>

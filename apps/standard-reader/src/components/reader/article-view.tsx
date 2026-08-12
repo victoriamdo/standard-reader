@@ -48,7 +48,9 @@ import { Link, useRouter } from "@tanstack/react-router";
 import {
   ArrowLeft,
   BookOpen,
+  Images,
   Bookmark,
+  Bot,
   Circle,
   CircleCheck,
   ExternalLink,
@@ -56,7 +58,15 @@ import {
   Heart,
   MoreHorizontal,
 } from "lucide-react";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { flushSync } from "react-dom";
 
 import { AppLink } from "#/components/reader/app-link";
@@ -66,6 +76,7 @@ import { labelerApi } from "#/integrations/tanstack-query/api-labelers.functions
 import type { ArticleDetail } from "#/integrations/tanstack-query/api-publication.functions";
 import { readerApi } from "#/integrations/tanstack-query/api-reader.functions";
 import { user } from "#/integrations/tanstack-query/api-user.functions";
+import { documentImages } from "#/lib/document/images";
 import { resolveArticleHeroImage } from "#/lib/document/lead-image";
 import { usePageReader } from "#/lib/page-reader/page-reader-context";
 import { publishingPlatform } from "#/lib/publishing-platform";
@@ -75,6 +86,7 @@ import { useReadingTypography } from "#/lib/use-reading-typography";
 import { useTrackReadingHistory } from "#/lib/use-track-reading-history";
 import { prefetchCollectionMagazine } from "#/magazine/load-magazine-data";
 
+import { AccountLabelsForDid } from "./account-labels";
 import { ArticleBelowFold } from "./article-below-fold";
 import { FollowButton } from "./cards";
 import { ArticleContent } from "./content/article-content";
@@ -129,6 +141,46 @@ function articleReadingProgress(content: HTMLElement): number {
   return Math.min(1, Math.max(0, (scrollY - contentTop) / range));
 }
 
+/**
+ * How tall the article's own top bar is, measured rather than assumed — it wraps
+ * differently by title length and grows with the reader's text-size dial, so the
+ * distance it has to travel to clear the screen is never a constant. Published
+ * on the sticky chrome by {@link useTopBarHeight} and read back by
+ * `styles.stickyChrome`.
+ */
+const READER_TOP_BAR_HEIGHT = "--reader-top-bar-height";
+
+/**
+ * Keeps {@link READER_TOP_BAR_HEIGHT} on `host` in sync with the measured height
+ * of the returned ref's element. Written straight to the DOM: the height changes
+ * on resize and on the text-size dial, neither of which anything needs to
+ * re-render for.
+ */
+function useTopBarHeight(host: React.RefObject<HTMLElement | null>) {
+  return useCallback(
+    (node: HTMLElement | null) => {
+      if (!node) return;
+
+      const publish = () => {
+        host.current?.style.setProperty(
+          READER_TOP_BAR_HEIGHT,
+          `${node.getBoundingClientRect().height}px`,
+        );
+      };
+
+      publish();
+      const resizeObserver = new ResizeObserver(publish);
+      resizeObserver.observe(node);
+
+      return () => {
+        resizeObserver.disconnect();
+        host.current?.style.removeProperty(READER_TOP_BAR_HEIGHT);
+      };
+    },
+    [host],
+  );
+}
+
 const styles = stylex.create({
   root: {
     "--current-word-highlight-background-color": primaryColor.solid1,
@@ -175,6 +227,15 @@ const styles = stylex.create({
     // between the two as they move. Offsetting `top` rather than transforming
     // also keeps it out of the way near the top of the page, where this header
     // rides along in normal flow instead of sticking.
+    //
+    // The second term is what a reader moving forward through an article is left
+    // with. Once the app bar has scrolled away it also publishes
+    // `--app-chrome-hidden: 1`, and this pulls itself up by exactly the height of
+    // its own top bar — so the back button, byline and actions clear the top of
+    // the screen and the progress track underneath them lands flush against it.
+    // The whole of the screen is then the article, with a hairline of progress
+    // above it. Scrolling up hands both back at once: one `top`, one transition,
+    // so the bar and this header never separate mid-flight.
     transitionDuration: animationDuration.slow,
     transitionProperty: {
       default: "top",
@@ -182,7 +243,7 @@ const styles = stylex.create({
     },
     transitionTimingFunction: animationTimingFunction.easeInOut,
     zIndex: 20,
-    top: "var(--app-navbar-offset, 0px)",
+    top: `calc(var(--app-navbar-offset, 0px) - var(--app-chrome-hidden, 0) * var(${READER_TOP_BAR_HEIGHT}, 0px))`,
   },
   topBar: {
     alignItems: "center",
@@ -195,19 +256,19 @@ const styles = stylex.create({
     display: "flex",
     flexShrink: 0,
     justifyContent: "space-between",
+    paddingInlineEnd: {
+      default: spacing["4"],
+      "@media (min-width: 40rem)": spacing["5"],
+    },
+    paddingInlineStart: {
+      default: spacing["4"],
+      "@media (min-width: 40rem)": spacing["5"],
+    },
     rowGap: gap.lg,
     borderBottomColor: uiColor.border1,
     borderBottomStyle: "solid",
     borderBottomWidth: 1,
     paddingBottom: spacing["3"],
-    paddingInlineStart: {
-      default: spacing["4"],
-      "@media (min-width: 40rem)": spacing["5"],
-    },
-    paddingInlineEnd: {
-      default: spacing["4"],
-      "@media (min-width: 40rem)": spacing["5"],
-    },
     paddingTop: spacing["3"],
   },
   progressTrack: {
@@ -266,45 +327,45 @@ const styles = stylex.create({
     fontFamily: fontFamily.sans,
     fontSize: fontSize.sm,
     fontWeight: fontWeight.medium,
+    paddingInlineEnd: spacing["0"],
+    paddingInlineStart: spacing["0"],
     rowGap: gap.md,
     textUnderlineOffset: "2px",
     minWidth: 0,
     paddingBottom: spacing["0"],
-    paddingInlineStart: spacing["0"],
-    paddingInlineEnd: spacing["0"],
     paddingTop: spacing["0"],
   },
   pubBylineName: {
-    // Single-line NAME/TITLE in a UI row: isolate for correct character
-    // ordering, but let alignment follow the surrounding UI (right under
-    // RTL). `dir="auto"` here would left-align it and break the column.
-    unicodeBidi: "isolate",
     overflow: "hidden",
     color: uiColor.text2,
     flexShrink: 1,
     textOverflow: "ellipsis",
+    // Single-line NAME/TITLE in a UI row: isolate for correct character
+    // ordering, but let alignment follow the surrounding UI (right under
+    // RTL). `dir="auto"` here would left-align it and break the column.
+    unicodeBidi: "isolate",
     whiteSpace: "nowrap",
     minWidth: 0,
   },
   progress: {
     backgroundColor: primaryColor.solid1,
+    insetInlineStart: 0,
     position: "absolute",
     transitionDuration: animationDuration.fast,
     transitionProperty: "width",
     transitionTimingFunction: "linear",
     height: "100%",
-    insetInlineStart: 0,
     top: 0,
   },
   article: {
     boxSizing: "border-box",
-    marginInlineStart: "auto",
     marginInlineEnd: "auto",
+    marginInlineStart: "auto",
+    paddingInlineEnd: spacing["6"],
+    paddingInlineStart: spacing["6"],
     maxWidth: "100%",
     minWidth: 0,
     paddingBottom: `var(--pub-page-content-bottom, ${spacing["24"]})`,
-    paddingInlineStart: spacing["6"],
-    paddingInlineEnd: spacing["6"],
     // The page card already floats the content off the chrome above it, so the
     // article needs less of its own lead-in there; unchanged without a canvas.
     paddingTop: `var(--pub-page-content-top, ${spacing["14"]})`,
@@ -323,6 +384,18 @@ const styles = stylex.create({
     display: "flex",
     flexWrap: "wrap",
     justifyContent: "center",
+  },
+  topics: {
+    gap: gap.xs,
+    alignItems: "center",
+    display: "flex",
+    flexWrap: "wrap",
+    justifyContent: "center",
+  },
+  topicSeparator: {
+    color: uiColor.text1,
+    fontFamily: fontFamily.sans,
+    fontSize: fontSize.xs,
   },
   title: {
     color: uiColor.text2,
@@ -346,12 +419,12 @@ const styles = stylex.create({
     fontSize: fontSize.xl,
     fontStyle: "italic",
     lineHeight: lineHeight.sm,
+    marginInlineEnd: "auto",
+    marginInlineStart: "auto",
     textAlign: "center",
     // eslint-disable-next-line @stylexjs/valid-styles
     textWrap: "balance",
     marginBottom: spacing["7"],
-    marginInlineStart: "auto",
-    marginInlineEnd: "auto",
     marginTop: spacing["0"],
     maxWidth: "48ch",
   },
@@ -389,22 +462,22 @@ const styles = stylex.create({
     minWidth: 0,
   },
   bylineName: {
-    // On mobile the name + @handle rarely fit on one line, so stack them as a
-    // tight two-line byline instead of letting the handle wrap with the wide
-    // inline gap. From `sm` up they sit inline again.
-    columnGap: gap.lg,
-    rowGap: spacing["1"],
     alignItems: {
       default: "flex-start",
       "@media (min-width: 40rem)": "center",
     },
     color: uiColor.text2,
+    // On mobile the name + @handle rarely fit on one line, so stack them as a
+    // tight two-line byline instead of letting the handle wrap with the wide
+    // inline gap. From `sm` up they sit inline again.
+    columnGap: gap.lg,
     display: "flex",
     flexDirection: { default: "column", "@media (min-width: 40rem)": "row" },
     flexWrap: "wrap",
     fontFamily: fontFamily.serif,
     fontSize: fontSize.base,
     fontWeight: fontWeight.semibold,
+    rowGap: spacing["1"],
     maxWidth: "100%",
     minWidth: 0,
   },
@@ -414,6 +487,22 @@ const styles = stylex.create({
     textDecorationColor: "currentColor",
     textUnderlineOffset: "2px",
     minWidth: 0,
+  },
+  bylineBot: {
+    alignItems: "center",
+    color: uiColor.text1,
+    columnGap: spacing["1"],
+    display: "inline-flex",
+    flexShrink: 0,
+  },
+  srOnly: {
+    borderWidth: 0,
+    clipPath: "inset(50%)",
+    height: spacing.px,
+    overflow: "hidden",
+    position: "absolute",
+    whiteSpace: "nowrap",
+    width: spacing.px,
   },
   bylineHandleLink: {
     overflow: "hidden",
@@ -434,15 +523,15 @@ const styles = stylex.create({
     unicodeBidi: "isolate",
   },
   hero: {
+    padding: spacing["0"],
     borderRadius: radius.lg,
+    borderWidth: 0,
     overflow: "hidden",
     aspectRatio: "16 / 9",
-    marginBottom: spacing["8"],
-    padding: spacing["0"],
-    borderWidth: 0,
     backgroundColor: "transparent",
     cursor: "zoom-in",
     display: "block",
+    marginBottom: spacing["8"],
     width: "100%",
   },
   heroImg: {
@@ -488,8 +577,8 @@ const styles = stylex.create({
     fontSize: fontSize.lg,
     fontStyle: "italic",
     lineHeight: lineHeight.base,
-    marginInlineStart: "auto",
     marginInlineEnd: "auto",
+    marginInlineStart: "auto",
     maxWidth: "46ch",
   },
   emptyNote: {
@@ -543,12 +632,12 @@ const styles = stylex.create({
     alignItems: "center",
     backgroundColor: uiColor.bg,
     display: "inline-flex",
+    paddingInlineEnd: horizontalSpace["2xl"],
+    paddingInlineStart: horizontalSpace["2xl"],
     transitionDuration: animationDuration.fast,
     transitionProperty: "background-color, border-color, color",
     transitionTimingFunction: "ease-in-out",
     paddingBottom: verticalSpace.md,
-    paddingInlineStart: horizontalSpace["2xl"],
-    paddingInlineEnd: horizontalSpace["2xl"],
     paddingTop: verticalSpace.md,
   },
   likeButtonActive: {
@@ -556,10 +645,10 @@ const styles = stylex.create({
     backgroundColor: criticalColor.bgSubtle,
   },
   likeButtonHeart: {
-    color: criticalColor.solid1,
-    flexShrink: 0,
-    display: "flex",
     alignItems: "center",
+    color: criticalColor.solid1,
+    display: "flex",
+    flexShrink: 0,
     justifyContent: "center",
   },
   likeButtonLabel: {
@@ -584,9 +673,15 @@ const styles = stylex.create({
   },
 });
 
-function articleTopic(article: ArticleDetail): string | null {
-  if (article.tags && article.tags.length > 0) return article.tags[0] ?? null;
-  return article.publication?.topic ?? null;
+/**
+ * Every tag the author filed the article under, else the owning publication's
+ * topic. All of them render in the kicker — a piece tagged several ways
+ * shouldn't hide the rest behind whichever tag happens to come first.
+ */
+function articleTopics(article: ArticleDetail): Array<string> {
+  const tags = (article.tags ?? []).filter((tag) => tag.trim().length > 0);
+  if (tags.length > 0) return tags;
+  return article.publication?.topic ? [article.publication.topic] : [];
 }
 
 /** The author's bare @handle (lead contributor, else publication owner). */
@@ -603,6 +698,16 @@ function authorAvatarUrl(article: ArticleDetail): string | null {
     article.publication?.ownerAvatarUrl ??
     null
   );
+}
+
+/**
+ * Whether the byline account self-declares as a bot — same lead-contributor,
+ * else publication-owner fallback as the rest of the byline. A publication owned
+ * by a bot counts as a bot.
+ */
+function authorIsBot(article: ArticleDetail): boolean {
+  const lead = article.contributors[0];
+  return lead ? lead.isBot : article.publicationOwnerIsBot;
 }
 
 /** DID for the byline author (lead contributor, else publication owner). */
@@ -669,6 +774,7 @@ function ReadToggleButton({
  */
 function ReaderSecondaryActionsMenu({
   onOpenMagazine,
+  onOpenComic,
   onOpenPublication,
   publicationName,
   showReadToggle,
@@ -678,6 +784,7 @@ function ReaderSecondaryActionsMenu({
   onToggleBookmark,
 }: {
   onOpenMagazine: (() => void) | null;
+  onOpenComic: (() => void) | null;
   onOpenPublication: (() => void) | null;
   publicationName?: string | null;
   showReadToggle: boolean;
@@ -702,6 +809,15 @@ function ReaderSecondaryActionsMenu({
           textValue={t`Open magazine edition`}
         >
           <Trans>Open magazine edition</Trans>
+        </MenuItem>
+      ) : null}
+      {onOpenComic ? (
+        <MenuItem
+          prefix={<Images size={16} />}
+          onPress={onOpenComic}
+          textValue={t`Read as comic`}
+        >
+          <Trans>Read as comic</Trans>
         </MenuItem>
       ) : null}
       {onOpenPublication ? (
@@ -891,6 +1007,10 @@ function ArticleViewBody({
   const { rememberOpenInMagazine } = useOpenCollectionsInMagazine();
   const { preference: readingTypography } = useReadingTypography();
   const articleRef = useRef<HTMLElement>(null);
+  // The sticky header lifts itself by the height of its own top bar once the
+  // reader is moving forward, leaving only the progress track on screen.
+  const stickyChromeRef = useRef<HTMLDivElement>(null);
+  const setTopBarNode = useTopBarHeight(stickyChromeRef);
   const [progress, setProgress] = useState(0);
   const [showMagazineIntro, setShowMagazineIntro] = useState(
     () => Boolean(article.collection) && !hasSeenCollectionMagazineIntro(),
@@ -902,7 +1022,7 @@ function ArticleViewBody({
   const handle = authorHandle(article);
   const bylineDid = authorDid(article);
   const showHandle = handle != null && authorName !== `@${handle}`;
-  const topic = articleTopic(article);
+  const topics = articleTopics(article);
   const { data: labelData } = useQuery(
     labelerApi.getDocumentLabelsQueryOptions(article.uri),
   );
@@ -936,6 +1056,24 @@ function ArticleViewBody({
           });
         }
       : null;
+  // A comic issue opened as an article (via "Read the notes", or `?view=reader`)
+  // had no way back to the pages — the redirect that brought a reader here only
+  // runs without that flag. `replace` so the two views don't stack in history.
+  const handleOpenComic =
+    article.publication?.serial?.kind === "comic" &&
+    linkParams &&
+    // A text-only post inside a comic (an announcement, a hiatus note) has no
+    // pages, and the comic route would bounce straight back here — so it gets
+    // no button offering the trip.
+    documentImages(article).length > 0
+      ? () => {
+          void router.navigate({
+            to: "/comic/$did/$rkey",
+            params: linkParams,
+            replace: true,
+          });
+        }
+      : null;
   const handleOpenPublication = publicationArticleUrl
     ? () => {
         globalThis.open(publicationArticleUrl, "_blank", "noopener,noreferrer");
@@ -953,6 +1091,9 @@ function ArticleViewBody({
 
   const { data: session } = useSuspenseQuery(user.getSessionQueryOptions);
   const signedIn = Boolean(session?.user);
+  // Account labels are viewer-specific (which labelers you subscribe to, and
+  // the visibility you chose), so they key off the reader, not the article.
+  const readerScope = user.readerQueryScope(session);
 
   const {
     recommended,
@@ -1062,8 +1203,8 @@ function ArticleViewBody({
       data-unclipped-sticky
       {...stylex.props(styles.root, readerActive && styles.rootReader)}
     >
-      <div {...stylex.props(styles.stickyChrome)}>
-        <div {...stylex.props(styles.topBar)}>
+      <div ref={stickyChromeRef} {...stylex.props(styles.stickyChrome)}>
+        <div ref={setTopBarNode} {...stylex.props(styles.topBar)}>
           <div {...stylex.props(styles.topLeft)}>
             <IconButton
               variant="secondary"
@@ -1123,6 +1264,16 @@ function ArticleViewBody({
                   <BookOpen size={18} />
                 </IconButton>
               ) : null}
+              {handleOpenComic ? (
+                <IconButton
+                  variant="secondary"
+                  size="md"
+                  label={t`Read as comic`}
+                  onPress={handleOpenComic}
+                >
+                  <Images size={18} />
+                </IconButton>
+              ) : null}
               {/* A recognized platform gets its branded mark pulled out to the
                   end of the row instead (see below) — it reads as the
                   destination, not as one more grey utility glyph. */}
@@ -1156,6 +1307,7 @@ function ArticleViewBody({
             <div {...stylex.props(styles.topActsOverflow)}>
               <ReaderSecondaryActionsMenu
                 onOpenMagazine={handleOpenMagazine}
+                onOpenComic={handleOpenComic}
                 // A recognized platform keeps its own branded button visible on
                 // mobile (below), so it must not also appear in here.
                 onOpenPublication={platform ? null : handleOpenPublication}
@@ -1241,7 +1393,7 @@ function ArticleViewBody({
             </div>
           ) : null}
 
-          {topic || labelRefs.length > 0 ? (
+          {topics.length > 0 || labelRefs.length > 0 ? (
             <div {...stylex.props(styles.kicker)}>
               {labelRefs.length > 0 ? (
                 <div {...stylex.props(styles.labelBadges)}>
@@ -1254,10 +1406,24 @@ function ArticleViewBody({
                   ))}
                 </div>
               ) : null}
-              {topic ? (
-                <Kicker>
-                  <Topic name={topic} />
-                </Kicker>
+              {topics.length > 0 ? (
+                <div {...stylex.props(styles.topics)}>
+                  {topics.map((topic, index) => (
+                    <Fragment key={topic}>
+                      {index > 0 ? (
+                        <span
+                          aria-hidden
+                          {...stylex.props(styles.topicSeparator)}
+                        >
+                          ·
+                        </span>
+                      ) : null}
+                      <Kicker>
+                        <Topic name={topic} />
+                      </Kicker>
+                    </Fragment>
+                  ))}
+                </div>
               ) : null}
             </div>
           ) : null}
@@ -1338,6 +1504,18 @@ function ArticleViewBody({
                   authorName
                 )}
 
+                {authorIsBot(article) ? (
+                  <span
+                    {...stylex.props(styles.bylineBot)}
+                    title={t`This account self-identifies as a bot`}
+                  >
+                    <Bot size={14} aria-hidden />
+                    <span {...stylex.props(styles.srOnly)}>
+                      <Trans>Bot</Trans>
+                    </span>
+                  </span>
+                ) : null}
+
                 {showHandle && bylineDid ? (
                   <Link
                     to="/u/$did"
@@ -1385,6 +1563,16 @@ function ArticleViewBody({
                   </>
                 ) : null}
               </Flex>
+              {/* What a subscribed labeler says about the byline account. Same
+                  placement rule as the profile and publication headers: a third
+                  party's statement reads after the account's own identity line,
+                  not inside it. */}
+              {bylineDid ? (
+                <AccountLabelsForDid
+                  did={bylineDid}
+                  readerScope={readerScope}
+                />
+              ) : null}
             </div>
           </div>
 

@@ -18,6 +18,9 @@
       "react-dom": "19.3.0-canary-ad78e251-20260616",
       "unplugin": "^3.0.0",
       "@tanstack/router-core": "1.171.15"
+    },
+    "patchedDependencies": {
+      "@atproto/tap@0.3.0": "patches/@atproto__tap@0.3.0.patch"
     }
   },
   "scripts": {
@@ -32,11 +35,16 @@
     "perf:test:guest": "pnpm --filter standard-reader perf:test:guest",
     "perf:test:signed-in": "pnpm --filter standard-reader perf:test:signed-in",
     "perf:view": "pnpm --filter standard-reader perf:view",
+    "guide:shots": "pnpm --filter standard-reader guide:shots",
     "perf:explain": "pnpm --filter standard-reader perf:explain",
     "ingest:dev": "pnpm --filter standard-reader ingest:dev",
     "ingest:start": "pnpm --filter standard-reader ingest:start",
+    "reconcile:repos": "pnpm --filter standard-reader reconcile:repos",
+    "reconcile:repos:dev": "pnpm --filter standard-reader reconcile:repos:dev",
     "digest:send": "pnpm --filter standard-reader digest:send",
     "digest:send:dev": "pnpm --filter standard-reader digest:send:dev",
+    "push:send": "pnpm --filter standard-reader push:send",
+    "push:send:dev": "pnpm --filter standard-reader push:send:dev",
     "thread:post": "pnpm --filter standard-reader thread:post",
     "thread:post:dev": "pnpm --filter standard-reader thread:post:dev",
     "backfill:actor-handles": "pnpm --filter standard-reader backfill:actor-handles",
@@ -46,8 +54,13 @@
     "backfill:mochott-articles": "pnpm --filter standard-reader backfill:mochott-articles",
     "backfill:repo-documents": "pnpm --filter standard-reader backfill:repo-documents",
     "backfill:lists": "pnpm --filter standard-reader backfill:lists",
+    "backfill:serial": "pnpm --filter standard-reader backfill:serial",
+    "topics:cron": "pnpm --filter standard-reader topics:cron",
+    "topics:derive": "pnpm --filter standard-reader topics:derive",
+    "topics:recompute": "pnpm --filter standard-reader topics:recompute",
     "scan:unsupported-blocks": "pnpm --filter standard-reader scan:unsupported-blocks",
     "scan:discussion-sources": "pnpm --filter standard-reader scan:discussion-sources",
+    "scan:comics": "pnpm --filter standard-reader scan:comics",
     "icons:generate": "pnpm --filter standard-reader icons:generate",
     "honeycomb:seed": "pnpm --filter standard-reader honeycomb:seed",
     "typecheck": "pnpm -r --if-present typecheck",

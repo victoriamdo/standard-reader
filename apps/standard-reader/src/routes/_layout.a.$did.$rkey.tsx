@@ -8,13 +8,18 @@ import { publicationApi } from "#/integrations/tanstack-query/api-publication.fu
 import { quoteShareApi } from "#/integrations/tanstack-query/api-quote-share.functions";
 import { readerApi } from "#/integrations/tanstack-query/api-reader.functions";
 import { user } from "#/integrations/tanstack-query/api-user.functions";
+import { documentImages } from "#/lib/document/images";
 import { getPublicUrlClient } from "#/lib/public-url";
 import {
   buildQuoteOgImageUrl,
   decodeQuoteParam,
   truncateQuoteForDisplay,
 } from "#/lib/quote-share";
-import { articleOgImageUrl, siteSocialMeta } from "#/lib/site-metadata";
+import {
+  articleOgImageUrl,
+  canonicalLink,
+  siteSocialMeta,
+} from "#/lib/site-metadata";
 import { useOpenLinks } from "#/lib/use-open-links";
 
 import {
@@ -25,6 +30,7 @@ import { ArticleViewSkeleton } from "../components/reader/article-view-skeleton"
 import { hasRenderableArticleBody } from "../components/reader/content/extract-text";
 import {
   articlePublicationUrl,
+  articleSourceUrl,
   documentUriFromParams,
 } from "../components/reader/format";
 import type { PublicationThemeColors } from "../components/reader/publication-theme-scale";
@@ -100,6 +106,23 @@ export const Route = createFileRoute("/_layout/a/$did/$rkey")({
       }
     }
 
+    // A comic issue is pages of art, so it opens in the page-flip reader rather
+    // than as a column of stacked images. `view=reader` is the way back to the
+    // article (the author's notes live there), and a shared quote always wants
+    // the reading view — that's where the highlight is.
+    if (
+      article?.publication?.serial?.kind === "comic" &&
+      !openLinks.openExternally &&
+      !deps.q &&
+      deps.view !== "reader" &&
+      documentImages(article).length > 0
+    ) {
+      throw redirect({
+        to: "/comic/$did/$rkey",
+        params: { did: params.did, rkey: params.rkey },
+      });
+    }
+
     const sharedQuote = deps.q ? await resolveSharedQuote(uri, deps.q) : null;
     // Bounce to the publication site when the body isn't renderable in-app, or
     // when the reader prefers links to open on the original site.
@@ -160,9 +183,14 @@ export const Route = createFileRoute("/_layout/a/$did/$rkey")({
       };
     }
 
-    // standard.site discovery hints — the AT-URIs of the records this page
-    // renders. See https://standard.site/docs/verification/#discovery-hint
+    const baseUrl = getPublicUrlClient();
     const links = [
+      // The publication's own page for this article, when it has one — we
+      // render their writing natively, so the ranking signals belong to them
+      // and not to us. Shared-quote links (`?q=`) fold into the bare article.
+      canonicalLink(`${baseUrl}${match.pathname}`, articleSourceUrl(article)),
+      // standard.site discovery hints — the AT-URIs of the records this page
+      // renders. See https://standard.site/docs/verification/#discovery-hint
       { rel: "site.standard.document", href: article.uri },
       ...(article.publicationUri
         ? [{ rel: "site.standard.publication", href: article.publicationUri }]
@@ -170,7 +198,6 @@ export const Route = createFileRoute("/_layout/a/$did/$rkey")({
     ];
 
     if (!quote || !match.search.q) {
-      const baseUrl = getPublicUrlClient();
       return {
         meta: siteSocialMeta({
           title: pageTitle,
@@ -187,7 +214,6 @@ export const Route = createFileRoute("/_layout/a/$did/$rkey")({
       };
     }
 
-    const baseUrl = getPublicUrlClient();
     const search = `?q=${encodeURIComponent(match.search.q)}`;
     const shareUrl = `${baseUrl}${match.pathname}${search}`;
     const ogImage = buildQuoteOgImageUrl(
